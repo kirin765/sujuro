@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Disallow: /assets/favicon.ico
+
+# 네이버 크롤러
+User-agent: Yeti
+Allow: /
+
+# 다음 크롤러
+User-agent: Daum
+Allow: /
+
+Sitemap: https://sujuro.kr/sitemap.xml

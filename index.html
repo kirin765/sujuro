@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>수주로 | 견적·계약·정산 자동 연결 툴 — 개발 외주 전용</title>
+  <meta name="description" content="견적서 작성 → 계약서 생성 → 정산까지 자동으로 연결. 개발 외주 프리랜서와 스튜디오를 위한 수주 자동화 툴. 범위 변경 방지, 전자서명 포함.">
+  <meta name="robots" content="index, follow">
+  <meta name="keywords" content="개발 외주 견적, 프리랜서 계약서, 수주 관리, 개발 계약서, 외주 정산, 견적서 자동화, 전자서명, 개발 외주 툴">
+  <meta name="author" content="수주로">
+  <link rel="canonical" href="https://sujuro.kr/">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+
+  <!-- OG / Social -->
+  <meta property="og:title" content="견적서 한 장으로 계약서·정산표까지 자동 완성">
+  <meta property="og:description" content="같은 내용을 3번 입력하는 낭비를 없애세요. 개발 외주 전용 견적·계약·정산 자동화 툴.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sujuro.kr/">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="수주로">
+  <meta property="og:image" content="https://sujuro.kr/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://sujuro.kr/assets/twitter-card.jpg">
+  <meta name="twitter:title" content="견적서 한 장으로 계약서·정산표까지 자동 완성">
+  <meta name="twitter:description" content="개발 외주 프리랜서·스튜디오 전용 수주 자동화 툴">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "수주로",
+    "description": "개발 외주 프리랜서와 스튜디오를 위한 견적·계약·정산 자동화 툴. 견적서 한 장으로 계약서와 정산표를 자동 완성합니다.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://sujuro.kr/",
+    "inLanguage": "ko-KR",
+    "audience": { "@type": "Audience", "audienceType": "개발 외주 프리랜서, 소프트웨어 스튜디오" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "수주로",
+    "url": "https://sujuro.kr/",
+    "logo": "https://sujuro.kr/assets/logo.png",
+    "sameAs": []
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+
+  <style>
+    :root {
+      --bg0:#03040B; --bg1:#07090F; --bg2:#0C0F1B; --bg3:#121726; --bg4:#1A1F33;
+      --c-q:#FF5520;   --c-q2:rgba(255,85,32,.14);  --c-q3:rgba(255,85,32,.30);
+      --c-k:#4B8EFF;   --c-k2:rgba(75,142,255,.13); --c-k3:rgba(75,142,255,.30);
+      --c-p:#1ECFB3;   --c-p2:rgba(30,207,179,.12); --c-p3:rgba(30,207,179,.30);
+      --t1:#EBF0FF; --t2:#8490B8; --t3:#424D6F;
+      --bd:#171C2E; --bd2:#232B44;
+      --sans:'Pretendard',-apple-system,sans-serif;
+      --mono:'JetBrains Mono',monospace;
+      --r:10px; --rl:16px; --rxl:22px;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:var(--sans);background:var(--bg0);color:var(--t1);overflow-x:hidden;line-height:1.6}
+    a{text-decoration:none;color:inherit}
+    button{font-family:var(--sans);cursor:pointer;border:none}
+
+    /* ── Layout ── */
+    .w{max-width:1160px;margin:0 auto;padding:0 24px}
+    .sec{padding:88px 0}
+    .sec-alt{background:var(--bg1);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+
+    /* ── Type ── */
+    .disp{font-size:clamp(2.4rem,5vw,4.6rem);font-weight:800;line-height:1.08;letter-spacing:-.035em;word-break:keep-all}
+    .h2{font-size:clamp(1.7rem,3vw,2.5rem);font-weight:700;line-height:1.18;letter-spacing:-.025em;word-break:keep-all}
+    .label-sm{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+
+    /* ── Buttons ── */
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 26px;font-size:.95rem;font-weight:700;border-radius:var(--r);border:none;transition:all .18s;white-space:nowrap;cursor:pointer}
+    .btn-primary{background:var(--c-q);color:#fff;box-shadow:0 0 24px var(--c-q3),inset 0 1px 0 rgba(255,255,255,.15)}
+    .btn-primary:hover{background:#ff6a3d;box-shadow:0 0 40px var(--c-q3);transform:translateY(-1px)}
+    .btn-ghost{background:transparent;color:var(--t2);border:1px solid var(--bd2)}
+    .btn-ghost:hover{background:var(--bg3);color:var(--t1);border-color:var(--t3)}
+    .btn-lg{padding:16px 36px;font-size:1.05rem}
+    .btn-block{width:100%;justify-content:center}
+
+    /* ── 3-Stage Colors ── */
+    .q-color{color:var(--c-q)} .q-bg{background:var(--c-q2);border:1px solid var(--c-q3)}
+    .k-color{color:var(--c-k)} .k-bg{background:var(--c-k2);border:1px solid var(--c-k3)}
+    .p-color{color:var(--c-p)} .p-bg{background:var(--c-p2);border:1px solid var(--c-p3)}
+
+    /* ════════════════════════════════════
+       NAVBAR
+    ════════════════════════════════════ */
+    .nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 24px;border-bottom:1px solid transparent;transition:all .25s}
+    .nav.on{background:rgba(3,4,11,.9);backdrop-filter:blur(20px);border-bottom-color:var(--bd)}
+    .nav-in{max-width:1160px;margin:0 auto;height:58px;display:flex;align-items:center;justify-content:space-between}
+    .logo{display:flex;align-items:center;gap:9px;font-size:1.12rem;font-weight:800;letter-spacing:-.02em}
+    .logo-mark{width:30px;height:28px;border-radius:7px;background:var(--c-q);display:flex;align-items:center;justify-content:center;box-shadow:0 0 12px var(--c-q3);flex-shrink:0}
+    .logo-text{font-size:1.12rem;font-weight:800;letter-spacing:-.03em}
+    .logo-text-ro{color:var(--c-q)}
+    .nav-links{display:flex;gap:26px;list-style:none}
+    .nav-links a{font-size:.86rem;font-weight:500;color:var(--t2);transition:color .15s}
+    .nav-links a:hover{color:var(--t1)}
+
+    /* ════════════════════════════════════
+       HOOK HERO
+    ════════════════════════════════════ */
+    .hero{min-height:100vh;padding-top:58px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+    .hero-glow1{position:absolute;width:700px;height:700px;top:-200px;right:-100px;background:radial-gradient(circle,rgba(255,85,32,.11) 0%,transparent 65%);pointer-events:none;animation:drift1 12s ease-in-out infinite}
+    .hero-glow2{position:absolute;width:500px;height:500px;bottom:0;left:-100px;background:radial-gradient(circle,rgba(75,142,255,.08) 0%,transparent 65%);pointer-events:none;animation:drift1 16s ease-in-out infinite reverse}
+    @keyframes drift1{0%,100%{transform:translate(0,0)}50%{transform:translate(20px,-25px)}}
+    .hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--bd) 1px,transparent 1px),linear-gradient(90deg,var(--bd) 1px,transparent 1px);background-size:52px 52px;mask-image:radial-gradient(ellipse 75% 65% at 60% 40%,black 20%,transparent 100%);opacity:.45;pointer-events:none}
+
+    .hero-inner{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:72px 24px 60px;display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+
+    /* left */
+    .hero-left{display:flex;flex-direction:column;gap:22px}
+
+    /* Hook question */
+    .hook-q{font-size:clamp(1rem,1.8vw,1.15rem);font-weight:700;color:var(--t2);word-break:keep-all}
+    .hook-q strong{color:var(--t1)}
+
+    /* ── Orbital Chaos ── */
+    .tool-chaos{display:flex;flex-direction:column;align-items:center;gap:0;padding:0;background:transparent;border:none;position:relative}
+    .tool-chaos-label{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);align-self:flex-start;margin-bottom:8px}
+
+    /* orbit arena */
+    .orbit-arena{position:relative;width:100%;height:230px;flex-shrink:0;overflow:hidden}
+    .orbit-ring{position:absolute;top:50%;left:50%;border-radius:50%;border:1px dashed rgba(255,255,255,.055);pointer-events:none}
+    .orbit-ring-1{width:176px;height:74px;margin-left:-88px;margin-top:-37px;transform:rotate(-14deg)}
+    .orbit-ring-2{width:128px;height:122px;margin-left:-64px;margin-top:-61px;transform:rotate(42deg)}
+    .orbit-ring-3{width:198px;height:72px;margin-left:-99px;margin-top:-36px;transform:rotate(71deg)}
+    .orbit-ring-4{width:108px;height:128px;margin-left:-54px;margin-top:-64px;transform:rotate(-55deg)}
+    .orbit-center{position:absolute;top:50%;left:50%;width:8px;height:8px;border-radius:50%;background:var(--c-q);transform:translate(-50%,-50%);box-shadow:0 0 0 4px rgba(255,85,32,.12),0 0 18px var(--c-q3);animation:cpulse 2.2s ease-in-out infinite;z-index:2}
+    @keyframes cpulse{0%,100%{box-shadow:0 0 0 4px rgba(255,85,32,.12),0 0 18px var(--c-q3)}50%{box-shadow:0 0 0 8px rgba(255,85,32,.06),0 0 32px rgba(255,85,32,.25)}}
+
+    /* orbs */
+    .orb{position:absolute;display:flex;align-items:center;gap:5px;padding:5px 10px 5px 8px;border-radius:20px;font-size:.73rem;font-weight:700;white-space:nowrap;pointer-events:none;transform:translate(-50%,-50%);user-select:none;z-index:3}
+    .orb-ico{font-size:.95rem;line-height:1;flex-shrink:0}
+    .orb-label{display:flex;flex-direction:column;gap:1px}
+    .orb-name{font-size:.73rem;font-weight:700;line-height:1.1}
+    .orb-pain{font-size:.59rem;font-weight:500;opacity:.72;line-height:1.1}
+    .orb-excel{background:rgba(22,110,55,.22);border:1px solid rgba(50,210,110,.3);color:#52d683;box-shadow:0 0 18px rgba(22,110,55,.4),inset 0 1px 0 rgba(255,255,255,.07)}
+    .orb-hwp{background:rgba(15,90,180,.22);border:1px solid rgba(80,155,255,.3);color:#6eb8ff;box-shadow:0 0 18px rgba(15,90,180,.4),inset 0 1px 0 rgba(255,255,255,.07)}
+    .orb-notion{background:rgba(110,110,110,.18);border:1px solid rgba(160,160,160,.28);color:#aaa;box-shadow:0 0 12px rgba(130,130,130,.22),inset 0 1px 0 rgba(255,255,255,.06)}
+    .orb-kakao{background:rgba(240,200,5,.14);border:1px solid rgba(249,208,7,.36);color:#f5db1a;box-shadow:0 0 18px rgba(240,200,5,.25),inset 0 1px 0 rgba(255,255,255,.06)}
+
+    /* converge */
+    .chaos-converge{display:flex;flex-direction:column;align-items:center;gap:0;width:100%;margin-top:4px}
+    .converge-shaft{width:2px;height:30px;background:linear-gradient(to bottom,var(--t3),var(--c-q));animation:shaft-flow 1.5s ease-in-out infinite}
+    .converge-head{width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:10px solid var(--c-q);animation:head-bounce 1.5s ease-in-out infinite}
+    @keyframes shaft-flow{0%,100%{opacity:.3;transform:scaleY(.8)}50%{opacity:1;transform:scaleY(1)}}
+    @keyframes head-bounce{0%,100%{transform:translateY(0);opacity:.45}50%{transform:translateY(5px);opacity:1}}
+
+    .chaos-merge-row{display:flex;align-items:center;gap:8px;padding:11px 16px;border-radius:24px;background:linear-gradient(135deg,rgba(255,85,32,.14),rgba(255,85,32,.04));border:1px solid var(--c-q3);margin-top:10px;box-shadow:0 0 28px rgba(255,85,32,.1);width:100%}
+    .chaos-merge-ico{font-size:1.1rem;color:var(--c-q);flex-shrink:0}
+    .chaos-merge-text{flex:1;min-width:0}
+    .chaos-merge-title{font-size:.83rem;font-weight:800;color:var(--t1)}
+    .chaos-merge-sub{font-size:.7rem;color:var(--t3);margin-top:1px}
+    .chaos-merge-badge{font-size:.68rem;font-weight:700;padding:3px 9px;border-radius:5px;background:var(--c-q);color:#fff;white-space:nowrap;flex-shrink:0;box-shadow:0 0 10px var(--c-q3)}
+    .tool-pill{display:none}.chaos-arrow{display:none}.tool-result{display:none}
+
+    .hero-headline{display:flex;flex-direction:column;gap:4px}
+    .hero-headline .disp .pipe-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .hero-hl-stage{display:inline-flex;align-items:center;gap:6px;padding:4px 14px;border-radius:8px;font-size:clamp(1.6rem,3.5vw,3.2rem);font-weight:800}
+    .hero-hl-arrow{font-size:clamp(1.2rem,2.5vw,2rem);color:var(--t3);flex-shrink:0}
+    .hero-sub{font-size:1rem;line-height:1.75;color:var(--t2);word-break:keep-all}
+
+    /* email form */
+    .iform{display:flex;gap:0;border:1px solid var(--bd2);border-radius:var(--rl);background:var(--bg2);overflow:hidden;transition:border-color .2s,box-shadow .2s;max-width:460px}
+    .iform:focus-within{border-color:var(--c-q3);box-shadow:0 0 0 3px rgba(255,85,32,.1)}
+    .iform input{flex:1;background:transparent;border:none;outline:none;padding:13px 16px;font-size:.92rem;color:var(--t1);font-family:var(--sans)}
+    .iform input::placeholder{color:var(--t3)}
+    .iform button{padding:9px 20px;margin:5px 5px;border-radius:var(--r);background:var(--c-q);color:#fff;font-size:.87rem;font-weight:700;border:none;cursor:pointer;white-space:nowrap;box-shadow:0 0 14px var(--c-q3);transition:background .15s}
+    .iform button:hover{background:#ff6a3d}
+    .iform button:disabled{background:var(--t3);box-shadow:none}
+    .form-ok{display:none;align-items:center;gap:10px;padding:13px 16px;border-radius:var(--rl);background:var(--c-p2);border:1px solid var(--c-p3);color:var(--c-p);font-size:.88rem;font-weight:600;max-width:460px}
+    .form-ok.show{display:flex}
+    .form-hint{font-size:.76rem;color:var(--t3);margin-top:8px}
+    .cnt{font-family:var(--mono);color:var(--c-q);font-weight:700}
+
+    /* urgency bar */
+    .urgency-bar{display:flex;align-items:center;gap:10px;max-width:460px}
+    .prog-track{flex:1;height:5px;background:var(--bg4);border-radius:3px;overflow:hidden}
+    .prog-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--c-q),#ff8c5a);width:0;transition:width 1.2s cubic-bezier(.25,.46,.45,.94)}
+    .prog-label{font-size:.72rem;color:var(--t3);white-space:nowrap;font-family:var(--mono)}
+
+    /* right: pipeline visual */
+    .hero-right{display:flex;flex-direction:column;gap:0;position:relative}
+    .pipe-visual{display:flex;flex-direction:column;gap:0;border-radius:var(--rxl);overflow:hidden;border:1px solid var(--bd2);box-shadow:0 24px 80px rgba(0,0,0,.7);animation:heroFloat 7s ease-in-out infinite}
+    @keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+    .pv-header{display:flex;align-items:center;gap:8px;padding:11px 16px;background:var(--bg2);border-bottom:1px solid var(--bd)}
+    .pv-dot{width:8px;height:8px;border-radius:50%}
+    .pv-title{font-size:.75rem;color:var(--t3);font-family:var(--mono);margin-left:6px}
+
+    .pv-stage{padding:20px 22px;border-bottom:1px solid var(--bd);background:var(--bg1);position:relative;transition:background .2s}
+    .pv-stage:last-child{border-bottom:none}
+    .pv-stage-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+    .pv-stage-label{display:flex;align-items:center;gap:7px;font-size:.8rem;font-weight:700}
+    .pv-stage-num{font-family:var(--mono);font-size:.7rem;font-weight:700;padding:2px 7px;border-radius:4px}
+    .pv-stage-status{font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:4px}
+
+    /* 견적 stage details */
+    .pv-scope-items{display:flex;flex-direction:column;gap:5px}
+    .pv-scope-row{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:6px 10px;border-radius:6px;background:var(--bg2);border:1px solid var(--bd);font-size:.74rem}
+    .pv-scope-name{color:var(--t1);font-weight:500}
+    .pv-scope-tag{padding:1px 6px;border-radius:3px;font-size:.62rem;font-weight:700}
+    .pv-scope-amt{font-family:var(--mono);font-size:.74rem;font-weight:700;color:var(--t2);text-align:right}
+    .pv-total{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:7px;margin-top:6px}
+    .pv-total-lbl{font-size:.75rem;color:var(--t2);font-weight:600}
+    .pv-total-val{font-family:var(--mono);font-size:.9rem;font-weight:700}
+
+    /* connector */
+    .pv-connector{display:flex;align-items:center;justify-content:center;padding:8px;background:var(--bg2);border-bottom:1px solid var(--bd);gap:4px}
+    .pv-conn-label{font-size:.65rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:100px}
+    .pv-conn-arrow{font-size:.75rem;color:var(--t3)}
+
+    /* contract stage */
+    .pv-contract-items{display:flex;flex-direction:column;gap:4px}
+    .pv-c-row{display:flex;align-items:center;gap:7px;font-size:.74rem;color:var(--t2);padding:4px 8px}
+    .pv-c-ico{font-size:.8rem;flex-shrink:0}
+    .pv-sign{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:7px;margin-top:6px}
+    .pv-sign-lbl{font-size:.72rem;color:var(--t2)}
+    .pv-sign-badge{font-size:.68rem;font-weight:700;padding:3px 9px;border-radius:100px;background:var(--c-p);color:#000}
+
+    /* payment stage */
+    .pv-pay-items{display:flex;flex-direction:column;gap:5px}
+    .pv-pay-row{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border-radius:6px;background:var(--bg2);border:1px solid var(--bd)}
+    .pv-pay-left{display:flex;flex-direction:column;gap:1px}
+    .pv-pay-name{font-size:.73rem;font-weight:600;color:var(--t1)}
+    .pv-pay-date{font-size:.63rem;color:var(--t3);font-family:var(--mono)}
+    .pv-pay-amt{font-family:var(--mono);font-size:.78rem;font-weight:700}
+    .pv-pay-status{font-size:.62rem;font-weight:700;padding:2px 6px;border-radius:3px}
+
+    /* floating badge on visual */
+    .hero-float{position:absolute;right:-20px;top:30px;background:var(--bg2);border:1px solid var(--bd2);border-radius:var(--r);padding:10px 14px;box-shadow:0 8px 28px rgba(0,0,0,.6);display:flex;align-items:center;gap:9px;white-space:nowrap;animation:floatBadge 5s ease-in-out infinite}
+    @keyframes floatBadge{0%,100%{transform:translateY(0) rotate(.5deg)}50%{transform:translateY(-6px) rotate(-.5deg)}}
+    .hf-icon{font-size:1rem}
+    .hf-text{display:flex;flex-direction:column;gap:1px}
+    .hf-title{font-size:.73rem;font-weight:700;color:var(--t1)}
+    .hf-sub{font-size:.62rem;color:var(--t3)}
+
+    /* ════════════════════════════════════
+       PIPELINE BAR (persistent visual anchor)
+    ════════════════════════════════════ */
+    .pipe-bar{background:var(--bg2);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);padding:0}
+    .pipe-bar-inner{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+    .pipe-col{display:flex;flex-direction:column;gap:6px;padding:28px 32px;border-right:1px solid var(--bd);transition:background .2s;cursor:default}
+    .pipe-col:last-child{border-right:none}
+    .pipe-col:hover{background:var(--bg3)}
+    .pipe-col-num{font-family:var(--mono);font-size:.68rem;font-weight:700;letter-spacing:.1em;opacity:.6}
+    .pipe-col-title{font-size:1.4rem;font-weight:800;letter-spacing:-.02em}
+    .pipe-col-desc{font-size:.82rem;color:var(--t2);line-height:1.55;word-break:keep-all}
+    .pipe-col-tag{display:inline-flex;width:fit-content;padding:3px 9px;border-radius:4px;font-size:.68rem;font-weight:700;margin-top:4px}
+
+    /* ════════════════════════════════════
+       PAIN
+    ════════════════════════════════════ */
+    .pain-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:48px}
+    .pain-card{padding:26px;border-radius:var(--rl);background:var(--bg1);border:1px solid var(--bd);display:flex;flex-direction:column;gap:11px;transition:border-color .2s,transform .2s}
+    .pain-card:hover{border-color:var(--bd2);transform:translateY(-2px)}
+    .pain-ico{font-size:1.35rem}
+    .pain-card h3{font-size:.95rem;font-weight:700;word-break:keep-all}
+    .pain-card p{font-size:.84rem;color:var(--t2);line-height:1.65;word-break:keep-all}
+    .pain-quote{font-family:var(--mono);font-size:.75rem;color:var(--c-q);background:var(--c-q2);padding:7px 11px;border-radius:5px;border-left:2px solid var(--c-q)}
+
+    /* ════════════════════════════════════
+       HOW (3 stages detailed)
+    ════════════════════════════════════ */
+    .how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+    .how-card{border-radius:var(--rl);overflow:hidden;border:1px solid var(--bd);background:var(--bg1);transition:transform .2s,border-color .2s}
+    .how-card:hover{transform:translateY(-3px)}
+    .how-card-top{padding:24px 24px 18px;border-bottom:1px solid var(--bd)}
+    .how-step-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:6px;font-size:.78rem;font-weight:700;margin-bottom:14px}
+    .how-card h3{font-size:1.05rem;font-weight:700;margin-bottom:6px;word-break:keep-all}
+    .how-card p{font-size:.84rem;color:var(--t2);line-height:1.65;word-break:keep-all}
+    .how-card-body{padding:18px 24px;display:flex;flex-direction:column;gap:7px}
+    .how-feat{display:flex;align-items:flex-start;gap:8px;font-size:.82rem;color:var(--t2)}
+    .how-feat-ico{font-size:.78rem;flex-shrink:0;margin-top:2px}
+
+    /* ════════════════════════════════════
+       MVP PREVIEW
+    ════════════════════════════════════ */
+    .mvp-wrap{max-width:960px;margin:48px auto 0;border-radius:var(--rxl);overflow:hidden;border:1px solid var(--bd2);box-shadow:0 32px 100px rgba(0,0,0,.8)}
+    .mvp-bar{display:flex;align-items:center;gap:8px;padding:11px 16px;background:var(--bg2);border-bottom:1px solid var(--bd)}
+    .mvp-url{flex:1;margin:0 12px;background:var(--bg3);border-radius:5px;padding:4px 11px;font-family:var(--mono);font-size:.68rem;color:var(--t3);display:flex;align-items:center;gap:5px}
+    .mvp-app{display:flex;height:640px;background:#F4F6FA}
+    .mvp-iframe{width:100%;height:100%;border:none;display:block}
+
+    /* sidebar */
+    .mvp-sb{width:188px;flex-shrink:0;background:var(--bg1);border-right:1px solid var(--bd);display:flex;flex-direction:column}
+    .mvp-sb-top{padding:14px 12px 10px;border-bottom:1px solid var(--bd)}
+    .ws-row{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:7px;background:var(--bg3);cursor:pointer}
+    .ws-ico{width:24px;height:24px;border-radius:5px;background:var(--c-q);font-family:var(--mono);font-size:.58rem;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .ws-name{font-size:.76rem;font-weight:700;color:var(--t1)}
+    .ws-sub{font-size:.6rem;color:var(--t3)}
+    .mvp-nav{flex:1;padding:8px 8px;display:flex;flex-direction:column;gap:1px;overflow-y:auto}
+    .mvp-grp{margin-bottom:10px}
+    .mvp-grp-lbl{font-size:.59rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--t3);padding:0 7px;margin-bottom:2px}
+    .mvp-item{display:flex;align-items:center;gap:7px;padding:6px 7px;border-radius:5px;font-size:.75rem;color:var(--t2);cursor:pointer;transition:all .15s}
+    .mvp-item:hover{background:var(--bg3);color:var(--t1)}
+    .mvp-item.act{font-weight:600}
+    .mvp-item.act.q{background:var(--c-q2);color:var(--c-q)}
+    .mvp-item.act.k{background:var(--c-k2);color:var(--c-k)}
+    .mvp-item.act.p{background:var(--c-p2);color:var(--c-p)}
+    .mvp-ic{font-size:.78rem;width:14px;text-align:center;flex-shrink:0}
+    .mvp-cnt{margin-left:auto;font-family:var(--mono);font-size:.6rem;background:var(--bg4);color:var(--t3);padding:1px 5px;border-radius:3px}
+    .mvp-sb-bot{padding:10px 12px;border-top:1px solid var(--bd)}
+    .mvp-user{display:flex;align-items:center;gap:7px}
+    .mvp-av{width:24px;height:24px;border-radius:50%;background:var(--bg3);border:1px solid var(--bd2);font-size:.65rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .mvp-uname{font-size:.73rem;font-weight:600;color:var(--t1)}
+    .mvp-urole{font-size:.59rem;color:var(--t3)}
+
+    /* main */
+    .mvp-main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+    .mvp-topbar{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;background:var(--bg1);border-bottom:1px solid var(--bd);flex-shrink:0}
+    .mvp-title{font-size:.87rem;font-weight:700}
+    .mvp-acts{display:flex;gap:6px}
+    .mvp-btn{padding:5px 12px;border-radius:5px;font-size:.7rem;font-weight:600;border:1px solid var(--bd2);background:var(--bg3);color:var(--t2);cursor:pointer}
+    .mvp-btn-q{background:var(--c-q);color:#fff;border-color:transparent;box-shadow:0 0 10px var(--c-q3)}
+
+    /* kpi */
+    .mvp-kpis{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--bd);flex-shrink:0}
+    .mvp-kpi{padding:11px 16px;border-right:1px solid var(--bd)}
+    .mvp-kpi:last-child{border-right:none}
+    .kpi-lbl{font-size:.59rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--t3)}
+    .kpi-val{font-family:var(--mono);font-size:1rem;font-weight:700;color:var(--t1);margin-top:2px}
+    .kpi-val.q{color:var(--c-q)} .kpi-val.p{color:var(--c-p)}
+    .kpi-sub{font-size:.6rem;color:var(--t3)}
+
+    /* table */
+    .mvp-table-wrap{flex:1;overflow:auto;padding:12px 14px}
+    .mvp-tbl{width:100%;border-collapse:collapse}
+    .mvp-tbl th{text-align:left;font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);padding:0 9px 7px;border-bottom:1px solid var(--bd)}
+    .mvp-tbl td{padding:8px 9px;border-bottom:1px solid var(--bd);font-size:.74rem;vertical-align:middle}
+    .mvp-tbl tr:last-child td{border-bottom:none}
+    .mvp-tbl tr:hover td{background:rgba(255,255,255,.015)}
+    .cl-row{display:flex;align-items:center;gap:7px}
+    .cl-ic{width:22px;height:22px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:.65rem;flex-shrink:0}
+    .cl-n{font-size:.75rem;font-weight:600;color:var(--t1)}
+    .cl-t{font-size:.61rem;color:var(--t3)}
+    .amt{font-family:var(--mono);font-size:.75rem;font-weight:700;color:var(--t1)}
+    .dt{font-family:var(--mono);font-size:.7rem;color:var(--t3)}
+    .prog-row{display:flex;align-items:center;gap:6px}
+    .prog-tr{flex:1;height:3px;background:var(--bg4);border-radius:2px;overflow:hidden;min-width:40px}
+    .prog-f{height:100%;border-radius:2px}
+    .prog-pct{font-family:var(--mono);font-size:.6rem;color:var(--t3)}
+    .act-btn{padding:3px 8px;border-radius:3px;font-size:.62rem;font-weight:600;border:1px solid var(--bd2);background:var(--bg3);color:var(--t2);cursor:pointer}
+    .tag2{padding:2px 7px;border-radius:3px;font-size:.62rem;font-weight:700}
+    .tq{background:var(--c-q2);color:var(--c-q)}
+    .tk{background:var(--c-k2);color:var(--c-k)}
+    .tp{background:var(--c-p2);color:var(--c-p)}
+
+    /* right panel */
+    .mvp-panel{width:210px;flex-shrink:0;border-left:1px solid var(--bd);background:var(--bg1);display:flex;flex-direction:column;overflow:hidden}
+    .panel-hd{padding:11px 13px;border-bottom:1px solid var(--bd);font-size:.77rem;font-weight:700;color:var(--t1)}
+    .panel-bd{flex:1;overflow:auto;padding:9px;display:flex;flex-direction:column;gap:7px}
+    .panel-card{padding:10px 11px;border-radius:7px;background:var(--bg2);border:1px solid var(--bd)}
+    .panel-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
+    .panel-ttl{font-size:.72rem;font-weight:700;color:var(--t1)}
+    .panel-d{font-family:var(--mono);font-size:.62rem}
+    .panel-sub{font-size:.69rem;color:var(--t2);line-height:1.5}
+    .panel-amt{font-family:var(--mono);font-size:.8rem;font-weight:700;margin-top:5px}
+
+    /* ════════════════════════════════════
+       PRICING
+    ════════════════════════════════════ */
+    .ptoggle{display:flex;gap:3px;background:var(--bg2);border:1px solid var(--bd);border-radius:100px;padding:4px;width:fit-content;margin:26px auto 0}
+    .ptoggle button{padding:7px 18px;border-radius:100px;font-size:.83rem;font-weight:600;color:var(--t2);background:transparent;border:none;transition:all .18s;cursor:pointer}
+    .ptoggle button.on{background:var(--c-q);color:#fff;box-shadow:0 0 12px var(--c-q3)}
+    .save{font-size:.67rem;color:var(--c-p);font-weight:700}
+    .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+    .pcard{padding:28px;border-radius:var(--rxl);background:var(--bg1);border:1px solid var(--bd);display:flex;flex-direction:column;gap:20px;position:relative;overflow:hidden}
+    .pcard.hot{border-color:var(--c-q);background:linear-gradient(150deg,rgba(255,85,32,.06) 0%,var(--bg1) 55%);box-shadow:0 0 40px var(--c-q3)}
+    .hot-chip{position:absolute;top:13px;right:13px;background:var(--c-q);color:#fff;font-size:.65rem;font-weight:700;padding:3px 9px;border-radius:100px}
+    .ptier{font-size:.76rem;font-weight:700;color:var(--t2);letter-spacing:.07em;text-transform:uppercase}
+    .pamount{display:flex;align-items:baseline;gap:3px}
+    .psym{font-size:.9rem;color:var(--t2)} .pnum{font-family:var(--mono);font-size:2.2rem;font-weight:700;color:var(--t1)} .pper{font-size:.8rem;color:var(--t3)}
+    .pdesc{font-size:.83rem;color:var(--t2);line-height:1.6}
+    .pdivider{height:1px;background:var(--bd)}
+    .pfeats{display:flex;flex-direction:column;gap:8px}
+    .pfeat{display:flex;align-items:flex-start;gap:8px;font-size:.83rem;color:var(--t2)}
+    .pchk{color:var(--c-p);flex-shrink:0;margin-top:2px;font-size:.78rem}
+    .pno{color:var(--t3);flex-shrink:0;margin-top:2px;font-size:.78rem}
+    .pcta{margin-top:auto}
+
+    /* ════════════════════════════════════
+       FAQ
+    ════════════════════════════════════ */
+    .faq-wrap{display:flex;flex-direction:column;gap:9px;margin-top:42px;max-width:700px;margin-left:auto;margin-right:auto}
+    .faq-item{border:1px solid var(--bd);border-radius:var(--r);background:var(--bg1);overflow:hidden;transition:border-color .2s}
+    .faq-item.open{border-color:var(--bd2)}
+    .faq-q{display:flex;align-items:center;justify-content:space-between;padding:17px 21px;cursor:pointer;gap:14px;font-size:.9rem;font-weight:600;transition:color .15s}
+    .faq-q:hover{color:var(--c-q)}
+    .faq-ic{font-size:.95rem;color:var(--t3);flex-shrink:0;transition:transform .25s}
+    .faq-item.open .faq-ic{transform:rotate(45deg);color:var(--c-q)}
+    .faq-a{padding:0 21px;max-height:0;overflow:hidden;font-size:.87rem;color:var(--t2);line-height:1.72;transition:all .28s ease}
+    .faq-item.open .faq-a{max-height:200px;padding:0 21px 17px}
+
+    /* ════════════════════════════════════
+       BOTTOM CTA / WAITLIST
+    ════════════════════════════════════ */
+    .cta-sec{padding:88px 24px;text-align:center;border-top:1px solid var(--bd);background:linear-gradient(180deg,var(--bg0) 0%,var(--bg1) 100%)}
+    .cta-in{max-width:580px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:16px}
+    .cta-in .h2{margin-bottom:4px}
+    .cta-in .body{font-size:1rem;color:var(--t2);word-break:keep-all;text-align:center}
+    .early-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:100px;font-size:.76rem;font-weight:700;background:var(--c-q2);border:1px solid var(--c-q3);color:var(--c-q)}
+    .pulse{width:6px;height:6px;border-radius:50%;background:var(--c-q);animation:pulse 2s infinite}
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+    .early-benefit{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;margin-top:4px}
+    .eb{display:flex;align-items:center;gap:6px;font-size:.82rem;color:var(--t2)}
+    .eb-ico{color:var(--c-p);font-size:.8rem}
+
+    /* ════════════════════════════════════
+       SECTION HEADER
+    ════════════════════════════════════ */
+    .sec-hd{text-align:center;max-width:620px;margin:0 auto}
+    .sec-hd .eyebrow{font-size:.7rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--c-q);display:block;margin-bottom:9px}
+    .sec-hd .subtext{font-size:.98rem;color:var(--t2);margin-top:11px;word-break:keep-all}
+
+    /* ════════════════════════════════════
+       FOOTER
+    ════════════════════════════════════ */
+    .footer{border-top:1px solid var(--bd);padding:44px 24px 28px}
+    .footer-in{max-width:1160px;margin:0 auto}
+    .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;margin-bottom:32px}
+    .f-brand-text{font-size:.83rem;color:var(--t2);line-height:1.65;max-width:240px;word-break:keep-all;margin-top:9px}
+    .f-col-title{font-size:.71rem;font-weight:700;color:var(--t1);letter-spacing:.06em;text-transform:uppercase;margin-bottom:11px}
+    .f-links{list-style:none;display:flex;flex-direction:column;gap:8px}
+    .f-links a{font-size:.83rem;color:var(--t3);transition:color .15s}
+    .f-links a:hover{color:var(--t1)}
+    .f-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:20px;border-top:1px solid var(--bd)}
+    .f-copy{font-size:.74rem;color:var(--t3)}
+    .f-socs{display:flex;gap:8px}
+    .f-soc{width:30px;height:30px;border-radius:6px;background:var(--bg2);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:.78rem;color:var(--t3);transition:all .15s;cursor:pointer}
+    .f-soc:hover{border-color:var(--bd2);color:var(--t1)}
+
+    /* ════════════════════════════════════
+       ANIMATIONS
+    ════════════════════════════════════ */
+    .rev{opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease}
+    .rev.on{opacity:1;transform:translateY(0)}
+    .d1{transition-delay:.07s}.d2{transition-delay:.14s}.d3{transition-delay:.21s}.d4{transition-delay:.28s}
+
+    /* ════════════════════════════════════
+       LEGACY SECTION
+    ════════════════════════════════════ */
+    .legacy-sec{
+      padding:80px 0;background:var(--bg1);
+      border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);
+      position:relative;overflow:hidden;
+    }
+    /* scanline overlay */
+    .legacy-sec::before{
+      content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+      background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.06) 3px,rgba(0,0,0,.06) 4px);
+    }
+    .legacy-inner{position:relative;z-index:1}
+    .legacy-top{text-align:center;margin-bottom:40px}
+    .legacy-eyebrow{
+      display:inline-flex;align-items:center;gap:8px;
+      font-size:.7rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+      color:var(--t3);margin-bottom:12px;
+    }
+    .legacy-eyebrow::before,.legacy-eyebrow::after{content:'';display:inline-block;width:18px;height:1px;background:var(--t3)}
+    .legacy-grid{
+      display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start;
+    }
+    /* main doc frame */
+    .legacy-doc-frame{
+      position:relative;border-radius:var(--r);overflow:hidden;
+      border:1px solid var(--bd2);
+      box-shadow:0 12px 48px rgba(0,0,0,.7),0 0 0 1px var(--bd);
+    }
+    .legacy-doc-label{
+      display:flex;align-items:center;gap:7px;
+      padding:8px 12px;background:rgba(0,0,0,.5);
+      font-family:var(--mono);font-size:.65rem;color:var(--t3);
+      border-bottom:1px solid var(--bd);
+    }
+    #legacyCanvas{
+      display:block;width:100%;height:auto;
+      filter:sepia(.35) saturate(.55) contrast(1.08) brightness(.85);
+    }
+    .legacy-doc-overlay{
+      position:absolute;inset:0;pointer-events:none;
+      background:linear-gradient(160deg,rgba(255,85,32,.04) 0%,transparent 40%,rgba(0,0,0,.25) 100%);
+    }
+    /* tools side */
+    .legacy-tools-side{display:flex;flex-direction:column;gap:14px}
+    .legacy-tools-lbl{
+      font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);
+    }
+    .legacy-tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    /* ── Desk scene ── */
+    .desk-scene{
+      position:relative;width:100%;max-width:720px;height:380px;
+      margin:0 auto 40px;
+    }
+    .dp{
+      position:absolute;
+      background:#fff;
+      border-radius:3px;
+      overflow:hidden;
+      box-shadow:0 10px 40px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.35);
+      filter:saturate(.6) brightness(.85) sepia(.12);
+      transition:filter .3s,box-shadow .3s;
+    }
+    .dp:hover{filter:saturate(.8) brightness(.95) sepia(.06);box-shadow:0 16px 56px rgba(0,0,0,.65),0 3px 10px rgba(0,0,0,.4);z-index:10!important}
+    /* Excel 견적서 — 메인, 앞 */
+    .dp-quote{width:52%;top:15px;left:22%;transform:rotate(-2.5deg);z-index:3}
+    .dp-quote img{width:100%;display:block}
+    /* 카카오톡 — 오른쪽 */
+    .dp-kakao{width:24%;top:25px;right:3%;transform:rotate(5.5deg);z-index:2}
+    .dp-kakao img{width:100%;display:block}
+    /* HWP 계약서 — 왼쪽 뒤 */
+    .dp-hwp{width:38%;top:65px;left:2%;transform:rotate(-7deg);z-index:1}
+    /* Notion — 하단 오른쪽 */
+    .dp-notion{width:26%;bottom:15px;right:14%;transform:rotate(4deg);z-index:2}
+    /* 문서 공통 헤더 (icon + filename) */
+    .dp-topbar{
+      display:flex;align-items:center;gap:5px;
+      padding:5px 8px;background:#f0f0f0;border-bottom:1px solid #ddd;
+      font-size:9px;font-weight:600;color:#555;
+      white-space:nowrap;overflow:hidden;
+    }
+    .dp-icon{width:12px;height:12px;object-fit:contain;flex-shrink:0}
+    .dp-body{padding:10px 12px}
+    .dp-doctitle{font-size:10px;font-weight:700;color:#2a2a2a;margin-bottom:8px;line-height:1.4}
+    .dp-line{height:6px;background:#e4e4e4;border-radius:2px;margin-bottom:5px}
+
+    .legacy-tool-card{
+      display:flex;flex-direction:row;align-items:center;gap:11px;
+      padding:12px 14px;border-radius:var(--r);
+      background:var(--bg2);border:1px solid var(--bd);
+      position:relative;overflow:hidden;transition:border-color .2s;
+    }
+    /* pixel grid overlay on tool cards */
+    .legacy-tool-card::after{
+      content:'';position:absolute;inset:0;pointer-events:none;
+      background:repeating-linear-gradient(90deg,transparent 0px,transparent 3px,rgba(0,0,0,.05) 3px,rgba(0,0,0,.05) 4px),
+                 repeating-linear-gradient(0deg,transparent 0px,transparent 3px,rgba(0,0,0,.05) 3px,rgba(0,0,0,.05) 4px);
+    }
+    .legacy-tool-img{
+      width:44px;height:44px;object-fit:contain;
+      filter:grayscale(.8) sepia(.15) opacity(.65) brightness(.9);
+      image-rendering:pixelated;
+    }
+    .legacy-tool-img{width:36px!important;height:36px!important;flex-shrink:0}
+    .legacy-tool-name{font-size:.78rem;font-weight:600;color:var(--t2);line-height:1.3}
+    .legacy-tool-use{font-size:.69rem;color:var(--t3);margin-top:2px}
+    .legacy-quote-bubble{
+      display:flex;align-items:flex-start;gap:9px;
+      padding:13px 14px;border-radius:var(--r);
+      background:var(--bg3);border:1px solid var(--bd);
+      font-size:.82rem;color:var(--t2);line-height:1.6;word-break:keep-all;
+      font-style:italic;
+    }
+    .legacy-cta-note{
+      display:flex;align-items:center;gap:9px;
+      padding:12px 14px;border-radius:var(--r);
+      background:var(--c-q2);border:1px solid var(--c-q3);
+      font-size:.83rem;font-weight:600;color:var(--c-q);word-break:keep-all;
+    }
+    /* pain stats row */
+    .legacy-stats{
+      display:flex;justify-content:center;margin-top:36px;
+      border:1px solid var(--bd);border-radius:var(--rl);overflow:hidden;flex-wrap:wrap;
+    }
+    .lstat{
+      padding:14px 32px;border-right:1px solid var(--bd);
+      font-size:.88rem;color:var(--t2);text-align:center;
+    }
+    .lstat:last-child{border-right:none}
+    .lstat-num{font-size:1.5rem;font-weight:800;font-family:var(--mono);line-height:1;margin-bottom:6px}
+    .lstat-desc{font-size:.78rem;color:var(--t2);line-height:1.45;word-break:keep-all}
+    /* down arrow */
+    .legacy-down{
+      display:flex;flex-direction:column;align-items:center;gap:6px;
+      margin-top:24px;color:var(--t3);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;
+    }
+    .legacy-down-line{width:1px;height:28px;background:linear-gradient(var(--bd),var(--c-q))}
+
+    @media(max-width:768px){
+      .legacy-stats{flex-direction:column}
+      .lstat{border-right:none;border-bottom:1px solid var(--bd);padding:12px 20px}
+      .lstat:last-child{border-bottom:none}
+      .desk-scene{height:280px}
+      .dp-quote{width:62%;left:18%;top:10px}
+      .dp-kakao{width:28%;right:1%;top:15px}
+      .dp-hwp{width:44%;left:0%;top:50px}
+      .dp-notion{width:30%;right:8%;bottom:8px}
+    }
+
+    /* ════════════════════════════════════
+       HAMBURGER
+    ════════════════════════════════════ */
+    .hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;width:36px;height:36px;cursor:pointer;border-radius:var(--r);background:var(--bg2);border:1px solid var(--bd2);flex-shrink:0}
+    .hamburger span{display:block;height:2px;background:var(--t2);border-radius:2px;transition:all .22s;margin:0 8px}
+    .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+    .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+    /* mobile nav drawer */
+    .mobile-nav{display:none;position:fixed;top:58px;left:0;right:0;background:rgba(3,4,11,.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--bd);z-index:99;padding:16px 24px 20px;flex-direction:column;gap:4px}
+    .mobile-nav.open{display:flex}
+    .mobile-nav a{display:block;padding:11px 4px;font-size:1rem;font-weight:600;color:var(--t2);border-bottom:1px solid var(--bd);transition:color .15s}
+    .mobile-nav a:last-child{border-bottom:none}
+    .mobile-nav a:hover{color:var(--t1)}
+    .mobile-nav-cta{margin-top:12px}
+
+    /* ════════════════════════════════════
+       RESPONSIVE — tablet
+    ════════════════════════════════════ */
+    @media(max-width:1024px){
+      .hero-inner{grid-template-columns:1fr;gap:40px}
+      .hero-right{display:none}
+      .how-grid{grid-template-columns:1fr}
+      .mvp-panel{display:none}
+      .footer-top{grid-template-columns:1fr 1fr;gap:28px}
+    }
+
+    /* ════════════════════════════════════
+       RESPONSIVE — mobile
+    ════════════════════════════════════ */
+    @media(max-width:768px){
+      /* nav */
+      .nav-links{display:none}
+      .nav-cta-desktop{display:none}
+      .hamburger{display:flex}
+
+      /* layout */
+      .sec{padding:60px 0}
+      .w{padding:0 18px}
+
+      /* hero */
+      .hero-inner{padding:60px 18px 48px}
+      .hero-left{gap:18px}
+      .hook-q{font-size:.93rem}
+      .orbit-arena{height:185px}
+      .orb{padding:4px 8px 4px 7px;gap:4px}
+      .orb-ico{font-size:.85rem}
+      .orb-name{font-size:.67rem}
+      .orb-pain{font-size:.55rem}
+      .chaos-merge-row{padding:10px 12px}
+      .chaos-merge-title{font-size:.8rem}
+      .chaos-merge-sub{font-size:.67rem}
+      /* headline stages: stack vertically on very small screens */
+      .pipe-row{flex-direction:column;align-items:flex-start;gap:6px}
+      .hero-hl-stage{font-size:clamp(1.8rem,8vw,2.6rem);padding:3px 12px}
+      .hero-hl-arrow{transform:rotate(90deg);font-size:1.4rem}
+      .hero-sub{font-size:.9rem}
+
+      /* urgency bar */
+      .urgency-bar{max-width:100%}
+
+      /* iform: stack on narrow screens */
+      .iform{flex-direction:column;border-radius:var(--r);max-width:100%}
+      .iform input{padding:13px 14px;font-size:.92rem}
+      .iform button{margin:0 8px 8px;padding:11px 16px;border-radius:7px;text-align:center}
+
+      /* pipeline bar */
+      .pipe-bar-inner{grid-template-columns:1fr}
+      .pipe-col{border-right:none;border-bottom:1px solid var(--bd);padding:20px 20px}
+      .pipe-col:last-child{border-bottom:none}
+
+      /* pain */
+      .pain-grid{grid-template-columns:1fr}
+
+      /* how */
+      .how-grid{grid-template-columns:1fr}
+
+      .mvp-hint-desktop{display:none}
+      .mvp-hint-mobile{display:block!important}
+      /* MVP iframe: fixed desktop width + scroll */
+      .mvp-wrap{margin:40px 0 0;border-radius:var(--r);overflow:hidden}
+      .mvp-app{height:520px;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+      .mvp-iframe{width:1100px;min-width:1100px;height:680px;transform:none;display:block}
+
+      /* pricing */
+      .pgrid{grid-template-columns:1fr}
+      .ptoggle{width:100%;max-width:320px}
+
+      /* faq */
+      .faq-q{font-size:.88rem;padding:15px 16px}
+      .faq-a{padding:0 16px}
+      .faq-item.open .faq-a{padding:0 16px 15px}
+
+      /* cta */
+      .cta-sec{padding:60px 18px}
+      .cta-in .h2{font-size:1.9rem}
+      .early-benefit{gap:10px;flex-direction:column;align-items:flex-start}
+
+      /* footer */
+      .footer{padding:40px 18px 24px}
+      .footer-top{grid-template-columns:1fr;gap:24px}
+      .f-bottom{flex-direction:column;align-items:flex-start;gap:12px}
+      .f-biz{font-size:.71rem;line-height:1.7}
+    }
+
+    @media(max-width:400px){
+      .tool-chaos-grid{grid-template-columns:1fr 1fr}
+      .hero-hl-stage{font-size:clamp(1.6rem,9vw,2.2rem)}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════ NAVBAR ═══════════ -->
+<nav class="nav" id="nav">
+  <div class="nav-in">
+    <a href="/" class="logo">
+      <div class="logo-mark"><svg width="18" height="14" viewBox="0 0 18 14" fill="none"><rect x="0" y="8" width="5" height="6" rx="1.2" fill="rgba(255,255,255,.65)"/><rect x="6.5" y="4" width="5" height="10" rx="1.2" fill="rgba(255,255,255,.82)"/><rect x="13" y="0" width="5" height="14" rx="1.2" fill="#fff"/></svg></div>
+      <span class="logo-text">수주<span class="logo-text-ro">로</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#pipeline">핵심 기능</a></li>
+      <li><a href="#mvp">화면 미리보기</a></li>
+      <li><a href="#pricing">요금제</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:10px">
+      <a href="#waitlist" class="btn btn-primary nav-cta-desktop" style="padding:9px 20px;font-size:.85rem">출시 알림 신청</a>
+      <div class="hamburger" id="hamburger" aria-label="메뉴 열기" role="button">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- mobile nav drawer -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#pipeline" class="mobile-nav-link">핵심 기능</a>
+  <a href="#mvp" class="mobile-nav-link">화면 미리보기</a>
+  <a href="#pricing" class="mobile-nav-link">요금제</a>
+  <a href="#faq" class="mobile-nav-link">FAQ</a>
+  <div class="mobile-nav-cta">
+    <a href="#waitlist" class="btn btn-primary" style="width:100%;justify-content:center;padding:13px">출시 알림 신청 →</a>
+  </div>
+</div>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero" id="top">
+  <div class="hero-glow1"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-inner">
+    <!-- LEFT: hook -->
+    <div class="hero-left">
+
+      <!-- Hook question -->
+      <p class="hook-q">
+        <strong>개발 외주 받으세요?</strong><br>
+        아직도 이 4가지 툴을 오가며 일하시나요?
+      </p>
+
+      <!-- Orbital chaos visual -->
+      <div class="tool-chaos">
+        <span class="tool-chaos-label">지금 이 4가지 툴을 오가고 있다면</span>
+        <div class="orbit-arena" id="orbitArena">
+          <!-- Faint orbit ring decorations -->
+          <div class="orbit-ring orbit-ring-1"></div>
+          <div class="orbit-ring orbit-ring-2"></div>
+          <div class="orbit-ring orbit-ring-3"></div>
+          <div class="orbit-ring orbit-ring-4"></div>
+          <!-- Center gravity point -->
+          <div class="orbit-center"></div>
+          <!-- Orbiting tool orbs -->
+          <div class="orb orb-excel" id="orb0">
+            <span class="orb-ico">📊</span>
+            <div class="orb-label"><span class="orb-name">엑셀</span><span class="orb-pain">수작업 견적</span></div>
+          </div>
+          <div class="orb orb-hwp" id="orb1">
+            <span class="orb-ico">📝</span>
+            <div class="orb-label"><span class="orb-name">한글</span><span class="orb-pain">복붙 계약서</span></div>
+          </div>
+          <div class="orb orb-notion" id="orb2">
+            <span class="orb-ico">📋</span>
+            <div class="orb-label"><span class="orb-name">노션</span><span class="orb-pain">흩어진 히스토리</span></div>
+          </div>
+          <div class="orb orb-kakao" id="orb3">
+            <span class="orb-ico">💬</span>
+            <div class="orb-label"><span class="orb-name">카톡</span><span class="orb-pain">구두 합의</span></div>
+          </div>
+        </div>
+        <!-- Convergence -->
+        <div class="chaos-converge">
+          <div class="converge-shaft"></div>
+          <div class="converge-head"></div>
+          <div class="chaos-merge-row">
+            <span class="chaos-merge-ico">⚡</span>
+            <div class="chaos-merge-text">
+              <div class="chaos-merge-title">수주로 하나로 통합</div>
+              <div class="chaos-merge-sub">입력 1회 → 견적·계약·정산 자동 완성</div>
+            </div>
+            <span class="chaos-merge-badge">1번이면 끝</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Headline: 3-stage -->
+      <div class="hero-headline">
+        <div class="disp">
+          <div class="pipe-row">
+            <span class="hero-hl-stage q-bg q-color">견적</span>
+            <span class="hero-hl-arrow">→</span>
+            <span class="hero-hl-stage k-bg k-color">계약</span>
+            <span class="hero-hl-arrow">→</span>
+            <span class="hero-hl-stage p-bg p-color">정산</span>
+          </div>
+          <div style="margin-top:8px">자동으로 연결됩니다</div>
+        </div>
+      </div>
+
+      <p class="hero-sub">
+        <strong style="color:var(--t1)">같은 내용, 더 이상 3번 입력하지 마세요. 1번이면 됩니다.</strong><br>
+        견적서에 입력하면 계약서·정산표가 자동으로 완성됩니다.<br>
+        <span style="color:var(--c-q);font-weight:600">평균 45분 → 8분</span>으로 줄어든 수주 처리 시간.
+      </p>
+
+      <!-- Waitlist form -->
+      <div>
+        <div class="iform" id="heroForm">
+          <input type="email" id="heroEmail" placeholder="이메일 주소 입력">
+          <button type="button" id="heroBtn">얼리 액세스 신청하기 →</button>
+        </div>
+        <div class="form-ok" id="heroOk">
+          <span>✅</span><span>신청 완료! 출시 시 가장 먼저 알려드릴게요.</span>
+        </div>
+        <p class="form-hint">스팸 없음 · 언제든 취소 가능</p>
+      </div>
+
+      <!-- urgency progress bar -->
+      <div class="urgency-bar" id="urgencyBar">
+        <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+        <span class="prog-label" id="progLabel">얼리 액세스 신청 현황 로딩 중…</span>
+      </div>
+    </div>
+
+    <!-- RIGHT: pipeline visual -->
+    <div class="hero-right">
+      <div style="position:relative">
+        <div class="hero-float">
+          <span class="hf-icon">⚡</span>
+          <div class="hf-text">
+            <div class="hf-title">계약서 자동 생성 완료</div>
+            <div class="hf-sub">견적 승인 후 12초</div>
+          </div>
+        </div>
+
+        <div class="pipe-visual">
+          <div class="pv-header">
+            <div class="pv-dot" style="background:#FF5F57"></div>
+            <div class="pv-dot" style="background:#FEBC2E"></div>
+            <div class="pv-dot" style="background:#28C840"></div>
+            <div class="pv-title">devscope.io / EZ커머스-앱리뉴얼</div>
+          </div>
+
+          <!-- 견적 stage -->
+          <div class="pv-stage">
+            <div class="pv-stage-head">
+              <div class="pv-stage-label q-color">
+                <span>📋</span> 견적서
+              </div>
+              <span class="pv-stage-num q-bg q-color">STEP 1</span>
+            </div>
+            <div class="pv-scope-items">
+              <div class="pv-scope-row">
+                <span class="pv-scope-name">로그인 / 인증</span>
+                <span class="pv-scope-tag k-bg k-color">필수</span>
+                <span class="pv-scope-amt">150만</span>
+              </div>
+              <div class="pv-scope-row">
+                <span class="pv-scope-name">상품 목록 · 검색</span>
+                <span class="pv-scope-tag k-bg k-color">필수</span>
+                <span class="pv-scope-amt">250만</span>
+              </div>
+              <div class="pv-scope-row">
+                <span class="pv-scope-name">관리자 대시보드</span>
+                <span class="pv-scope-tag" style="background:var(--c-q2);color:var(--c-q)">옵션</span>
+                <span class="pv-scope-amt" style="color:var(--t3)">200만</span>
+              </div>
+            </div>
+            <div class="pv-total q-bg">
+              <span class="pv-total-lbl">Standard 합계</span>
+              <span class="pv-total-val q-color">₩ 1,800만</span>
+            </div>
+          </div>
+
+          <!-- connector -->
+          <div class="pv-connector">
+            <span class="pv-conn-arrow">▼</span>
+            <span class="pv-conn-label" style="background:var(--bg3);color:var(--t3);font-size:.62rem;font-weight:700;letter-spacing:.08em">견적 승인 시 자동 생성</span>
+            <span class="pv-conn-arrow">▼</span>
+          </div>
+
+          <!-- 계약 stage -->
+          <div class="pv-stage">
+            <div class="pv-stage-head">
+              <div class="pv-stage-label k-color"><span>✍️</span> 계약서</div>
+              <span class="pv-stage-num k-bg k-color">STEP 2</span>
+            </div>
+            <div class="pv-contract-items">
+              <div class="pv-c-row"><span class="pv-c-ico">✓</span> 작업 범위 (견적서 Scope 자동 반영)</div>
+              <div class="pv-c-row"><span class="pv-c-ico">✓</span> 수정 횟수 2회 · 저작권 이전 조항</div>
+              <div class="pv-c-row"><span class="pv-c-ico">✓</span> 지급: 계약금 40% / 중도금 40% / 잔금 20%</div>
+            </div>
+            <div class="pv-sign k-bg">
+              <span class="pv-sign-lbl">양측 서명 상태</span>
+              <span class="pv-sign-badge">서명 완료 ✓</span>
+            </div>
+          </div>
+
+          <!-- connector 2 -->
+          <div class="pv-connector">
+            <span class="pv-conn-arrow">▼</span>
+            <span class="pv-conn-label" style="background:var(--bg3);color:var(--t3);font-size:.62rem;font-weight:700;letter-spacing:.08em">계약 체결 시 자동 생성</span>
+            <span class="pv-conn-arrow">▼</span>
+          </div>
+
+          <!-- 정산 stage -->
+          <div class="pv-stage" style="border-bottom:none">
+            <div class="pv-stage-head">
+              <div class="pv-stage-label p-color"><span>💰</span> 정산</div>
+              <span class="pv-stage-num p-bg p-color">STEP 3</span>
+            </div>
+            <div class="pv-pay-items">
+              <div class="pv-pay-row">
+                <div class="pv-pay-left"><div class="pv-pay-name">계약금 (40%)</div><div class="pv-pay-date">2025.06.15</div></div>
+                <span class="pv-pay-amt p-color">720만</span>
+                <span class="pv-pay-status p-bg p-color">입금 완료</span>
+              </div>
+              <div class="pv-pay-row" style="border-color:var(--c-q3)">
+                <div class="pv-pay-left"><div class="pv-pay-name">중도금 (40%)</div><div class="pv-pay-date">2025.07.10</div></div>
+                <span class="pv-pay-amt q-color">720만</span>
+                <span class="pv-pay-status q-bg q-color">D-3</span>
+              </div>
+              <div class="pv-pay-row">
+                <div class="pv-pay-left"><div class="pv-pay-name">잔금 (20%)</div><div class="pv-pay-date">2025.08.15</div></div>
+                <span class="pv-pay-amt" style="color:var(--t3)">360만</span>
+                <span class="pv-pay-status" style="background:var(--bg3);color:var(--t3)">예정</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ LEGACY SECTION ═══════════ -->
+<section class="legacy-sec" id="legacy">
+  <div class="w" style="position:relative;z-index:1">
+
+    <!-- Section label -->
+    <div style="text-align:center;margin-bottom:48px">
+      <span class="label-sm" style="color:var(--c-q);display:inline-block;margin-bottom:12px">지금 당신의 작업 환경</span>
+      <h2 class="h2" style="word-break:keep-all;text-align:center">아직도 이 4가지 툴을<br>넘나들며 일하세요?</h2>
+      <p style="margin-top:12px;color:var(--t2);font-size:.93rem">견적서, 계약서, 정산표를 따로따로 — 같은 내용을 3번 입력하는 구조</p>
+    </div>
+
+    <!-- Desk scene: 서류 겹침 -->
+    <div class="desk-scene rev">
+
+      <!-- HWP 계약서 — 왼쪽 뒤 -->
+      <div class="dp dp-hwp">
+        <div class="dp-topbar">
+          <img src="assets/icon-hwp.png" alt="HWP" class="dp-icon">
+          <span>계약서_온누리스튜디오.hwp</span>
+        </div>
+        <div class="dp-body">
+          <div class="dp-doctitle">소프트웨어 개발 용역 계약서</div>
+          <div class="dp-line" style="width:92%"></div>
+          <div class="dp-line" style="width:78%"></div>
+          <div class="dp-line" style="width:85%"></div>
+          <div class="dp-line" style="width:60%"></div>
+          <div class="dp-line" style="width:70%"></div>
+          <div class="dp-line" style="width:88%"></div>
+          <div class="dp-line" style="width:50%"></div>
+        </div>
+      </div>
+
+      <!-- 카카오톡 대화 — 오른쪽 -->
+      <div class="dp dp-kakao">
+        <div class="dp-topbar" style="background:#fee500;border-color:#e8d500">
+          <img src="assets/icon-kakao.png" alt="KakaoTalk" class="dp-icon">
+          <span style="color:#3c1e1e">클라이언트 채팅</span>
+        </div>
+        <img src="assets/icon-kakao.png" alt="카카오톡 대화" style="width:100%;display:block;">
+      </div>
+
+      <!-- Excel 견적서 — 메인, 앞 -->
+      <div class="dp dp-quote">
+        <div class="dp-topbar" style="background:#1d6f42;border-color:#155d38">
+          <img src="assets/icon-excel.png" alt="Excel" class="dp-icon">
+          <span style="color:#fff">견적서_커머스플랫폼.xlsx</span>
+        </div>
+        <img src="assets/legacy-quote.jpeg" alt="엑셀 견적서" style="width:100%;display:block;">
+      </div>
+
+      <!-- Notion 메모 — 오른쪽 하단 -->
+      <div class="dp dp-notion">
+        <div class="dp-topbar">
+          <img src="assets/icon-notion.png" alt="Notion" class="dp-icon">
+          <span>프로젝트 메모.notion</span>
+        </div>
+        <div class="dp-body">
+          <div class="dp-doctitle">커머스 플랫폼 개발</div>
+          <div class="dp-line" style="width:85%"></div>
+          <div class="dp-line" style="width:65%"></div>
+          <div class="dp-line" style="width:75%"></div>
+          <div class="dp-line" style="width:55%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pain stats -->
+    <div class="legacy-stats">
+      <div class="lstat">
+        <div class="lstat-num q-color">3×</div>
+        <div class="lstat-desc">같은 정보를<br>3번 입력</div>
+      </div>
+      <div class="lstat">
+        <div class="lstat-num k-color">4개</div>
+        <div class="lstat-desc">흩어진 툴 사이<br>컨텍스트 전환</div>
+      </div>
+      <div class="lstat">
+        <div class="lstat-num p-color">분쟁</div>
+        <div class="lstat-desc">범위 분쟁으로<br>클라이언트 갈등</div>
+      </div>
+    </div>
+
+    <div style="display:none">
+    </div>
+
+    <!-- Down arrow -->
+    <div style="text-align:center;margin-top:44px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--t3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+      <p style="margin-top:8px;font-size:.82rem;color:var(--t3)">수주로가 이걸 하나로 연결합니다</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════ PIPELINE BAR (persistent anchor) ═══════════ -->
+<div class="pipe-bar" id="pipeline">
+  <div class="pipe-bar-inner">
+    <div class="pipe-col">
+      <span class="label-sm q-color pipe-col-num">STEP 01</span>
+      <div class="pipe-col-title q-color">견적</div>
+      <p class="pipe-col-desc">기능 항목 테이블로 포함·제외·옵션을 명문화. Basic / Standard / Premium 패키지를 링크로 전송.</p>
+      <span class="pipe-col-tag q-bg q-color">범위 변경 방지</span>
+    </div>
+    <div class="pipe-col">
+      <span class="label-sm k-color pipe-col-num">STEP 02</span>
+      <div class="pipe-col-title k-color">계약</div>
+      <p class="pipe-col-desc">견적 내용이 계약서에 자동 반영. 한국 개발 외주 표준 조항 + 전자서명. 수작업 복사 제로.</p>
+      <span class="pipe-col-tag k-bg k-color">전자서명 포함</span>
+    </div>
+    <div class="pipe-col">
+      <span class="label-sm p-color pipe-col-num">STEP 03</span>
+      <div class="pipe-col-title p-color">정산</div>
+      <p class="pipe-col-desc">계약금·중도금·잔금 일정 자동 생성. D-3 리마인더 발송. 완료 후 프로젝트 템플릿 저장.</p>
+      <span class="pipe-col-tag p-bg p-color">자동 리마인더</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ PAIN ═══════════ -->
+<section class="sec" id="pain">
+  <div class="w">
+    <div class="sec-hd rev">
+      <span class="eyebrow">공감되시나요?</span>
+      <h2 class="h2">매 프로젝트마다<br>반복되는 그 고통</h2>
+      <p class="subtext">개발 외주를 하는 분들의 대부분이 여전히 여러 툴을 오가며 같은 내용을 반복 입력합니다.</p>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-card rev d1">
+        <div class="pain-ico">📋</div>
+        <h3>매번 0에서 만드는 견적서</h3>
+        <p>지난 프로젝트 엑셀을 찾아 복붙, 금액·일정·담당자 수정. 매번 1~2시간씩 날아갑니다. 이력도 쌓이지 않습니다.</p>
+        <div class="pain-quote">"이걸 또 새로 만들어야 하나…"</div>
+      </div>
+      <div class="pain-card rev d2">
+        <div class="pain-ico">🔁</div>
+        <h3>같은 내용을 3번 입력</h3>
+        <p>견적서에 쓴 기능 목록을 계약서 한글 파일에 다시 옮기고, 정산표 엑셀에 또 입력. 빠뜨리거나 틀리면 분쟁 씨앗이 됩니다.</p>
+        <div class="pain-quote">"이 기능, 계약서에 있긴 한 건가요?"</div>
+      </div>
+      <div class="pain-card rev d3">
+        <div class="pain-ico">🔥</div>
+        <h3>끝없는 범위 확장 요구</h3>
+        <p>범위를 모호하게 남기면 반드시 옵니다. "관리자 페이지도 기본 아닌가요?" — 관계를 해치며 무보수 공수가 쌓입니다.</p>
+        <div class="pain-quote">"그거 포함 아닌가요?"</div>
+      </div>
+      <div class="pain-card rev d4">
+        <div class="pain-ico">🔍</div>
+        <h3>쌓이지 않는 경험 자산</h3>
+        <p>비슷한 프로젝트를 얼마에, 어떤 조건으로 했는지 찾으려면 수십 개 파일을 뒤져야 합니다. 매번 처음부터 시작합니다.</p>
+        <div class="pain-quote">"그 때 SaaS 프로젝트가 얼마였더라?"</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ HOW (3 stages detail) ═══════════ -->
+<section class="sec sec-alt">
+  <div class="w">
+    <div class="sec-hd rev">
+      <span class="eyebrow">3단계 파이프라인</span>
+      <h2 class="h2">입력 한 번,<br>세 단계 자동 완성</h2>
+      <p class="subtext">견적서에서 작성한 내용이 계약서와 정산 일정에 자동으로 연결됩니다.</p>
+    </div>
+    <div class="how-grid">
+      <!-- 견적 -->
+      <div class="how-card rev d1" style="border-color:var(--c-q3)">
+        <div class="how-card-top" style="border-bottom-color:var(--c-q3)">
+          <div class="how-step-badge q-bg q-color">01 · 견적</div>
+          <h3>기능별로 포함·제외·옵션을 명문화</h3>
+          <p>모호한 설명 대신, 기능 항목 테이블로 구조화. 고객이 옵션을 선택하면 금액과 범위가 자동으로 계산됩니다.</p>
+        </div>
+        <div class="how-card-body">
+          <div class="how-feat"><span class="how-feat-ico q-color">→</span> 기능명 · 공수 · 단가 · 포함여부 테이블</div>
+          <div class="how-feat"><span class="how-feat-ico q-color">→</span> Basic / Standard / Premium 패키지 자동 구성</div>
+          <div class="how-feat"><span class="how-feat-ico q-color">→</span> 가정(Assumption) 섹션 — 분쟁 예방 명문화</div>
+          <div class="how-feat"><span class="how-feat-ico q-color">→</span> 브랜딩 링크 + PDF 동시 생성</div>
+        </div>
+      </div>
+
+      <!-- 계약 -->
+      <div class="how-card rev d2" style="border-color:var(--c-k3)">
+        <div class="how-card-top" style="border-bottom-color:var(--c-k3)">
+          <div class="how-step-badge k-bg k-color">02 · 계약</div>
+          <h3>견적 내용 → 계약서 자동 반영</h3>
+          <p>고객이 패키지를 선택하면 계약서가 자동 생성됩니다. 한국 개발 외주 관행에 맞춘 표준 조항이 포함됩니다.</p>
+        </div>
+        <div class="how-card-body">
+          <div class="how-feat"><span class="how-feat-ico k-color">→</span> 작업 범위 · 수정 횟수 · 납기 자동 삽입</div>
+          <div class="how-feat"><span class="how-feat-ico k-color">→</span> 저작권 · 유지보수 · 소스코드 소유권 조항</div>
+          <div class="how-feat"><span class="how-feat-ico k-color">→</span> 링크로 전자서명 — 회원가입 없이</div>
+          <div class="how-feat"><span class="how-feat-ico k-color">→</span> Change Order로 범위 변경 공식 기록</div>
+        </div>
+      </div>
+
+      <!-- 정산 -->
+      <div class="how-card rev d3" style="border-color:var(--c-p3)">
+        <div class="how-card-top" style="border-bottom-color:var(--c-p3)">
+          <div class="how-step-badge p-bg p-color">03 · 정산</div>
+          <h3>계약 조건 → 정산 일정 자동 변환</h3>
+          <p>계약서의 지급 조건이 마일스톤 일정으로 자동 변환됩니다. D-3 리마인더로 입금을 놓치지 마세요.</p>
+        </div>
+        <div class="how-card-body">
+          <div class="how-feat"><span class="how-feat-ico p-color">→</span> 계약금 · 중도금 · 잔금 일정 자동 생성</div>
+          <div class="how-feat"><span class="how-feat-ico p-color">→</span> 마일스톤 D-3 이메일 알림 자동 발송</div>
+          <div class="how-feat"><span class="how-feat-ico p-color">→</span> 월별 예상 · 확정 매출 대시보드</div>
+          <div class="how-feat"><span class="how-feat-ico p-color">→</span> 완료 후 프로젝트 템플릿으로 자동 저장</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ MVP PREVIEW ═══════════ -->
+<section class="sec" id="mvp">
+  <div class="w">
+    <div class="sec-hd rev">
+      <span class="eyebrow">제품 미리보기</span>
+      <h2 class="h2">탭을 눌러<br>직접 체험해보세요</h2>
+      <p class="subtext">견적서 → 계약서 → 정산까지, 실제 화면 그대로입니다.</p>
+    </div>
+
+    <div class="mvp-wrap rev">
+      <div class="mvp-bar">
+        <div class="pv-dot" style="background:#FF5F57"></div>
+        <div class="pv-dot" style="background:#FEBC2E"></div>
+        <div class="pv-dot" style="background:#28C840"></div>
+        <div class="mvp-url">
+          <span style="color:var(--c-p);font-size:.65rem">🔒</span>
+          app.sujuro.io / 커머스 플랫폼 구축
+        </div>
+      </div>
+      <div class="mvp-app">
+        <iframe
+          class="mvp-iframe"
+          src="app-preview/index.html"
+          title="수주로 앱 미리보기"
+          loading="lazy"
+          sandbox="allow-scripts allow-same-origin">
+        </iframe>
+      </div>
+    </div>
+
+    <p class="mvp-hint-desktop" style="text-align:center;margin-top:16px;font-size:.8rem;color:var(--t3)">
+      ↑ 견적서 · 계약서 · 정산 탭을 클릭해 각 화면을 확인해보세요
+    </p>
+    <p class="mvp-hint-mobile" style="display:none;text-align:center;margin-top:12px;font-size:.78rem;color:var(--t3)">
+      ← → 좌우 스크롤로 전체 화면을 확인하세요
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════ PRICING ═══════════ -->
+<section class="sec sec-alt" id="pricing">
+  <div class="w">
+    <div class="sec-hd rev">
+      <span class="eyebrow">요금제</span>
+      <h2 class="h2">규모에 맞게 시작,<br>성장하면 업그레이드</h2>
+      <p class="subtext">카드 등록 없이 무료로 시작하세요.</p>
+    </div>
+    <div class="ptoggle">
+      <button class="on" id="btnM">월간</button>
+      <button id="btnY">연간 <span class="save">20% 절약</span></button>
+    </div>
+    <div class="pgrid">
+      <div class="pcard rev d1">
+        <div><div class="ptier">Free</div><div class="pamount"><span class="psym">₩</span><span class="pnum" data-m="0" data-y="0">0</span><span class="pper">/월</span></div></div>
+        <p class="pdesc">가끔 외주를 받거나 처음 시작하는 분을 위한 플랜.</p>
+        <div class="pdivider"></div>
+        <div class="pfeats">
+          <div class="pfeat"><span class="pchk">✓</span> 프로젝트 2건</div>
+          <div class="pfeat"><span class="pchk">✓</span> 전자서명 3건/월</div>
+          <div class="pfeat"><span class="pchk">✓</span> 기본 계약 템플릿 1종</div>
+          <div class="pfeat"><span class="pchk">✓</span> 기능 항목 견적 테이블</div>
+          <div class="pfeat"><span class="pno">✗</span> <span style="color:var(--t3)">템플릿 라이브러리</span></div>
+          <div class="pfeat"><span class="pno">✗</span> <span style="color:var(--t3)">Change Order 관리</span></div>
+        </div>
+        <div class="pcta"><a href="#waitlist" class="btn btn-ghost btn-block">얼리 액세스 신청</a></div>
+      </div>
+      <div class="pcard hot rev d2">
+        <div class="hot-chip">가장 인기</div>
+        <div><div class="ptier">Pro</div><div class="pamount"><span class="psym">₩</span><span class="pnum" data-m="29,000" data-y="23,200">29,000</span><span class="pper">/월</span></div></div>
+        <p class="pdesc">활발하게 프로젝트를 수주하는 프리랜서와 스튜디오를 위한 핵심 플랜.</p>
+        <div class="pdivider"></div>
+        <div class="pfeats">
+          <div class="pfeat"><span class="pchk">✓</span> 프로젝트 무제한</div>
+          <div class="pfeat"><span class="pchk">✓</span> 전자서명 무제한</div>
+          <div class="pfeat"><span class="pchk">✓</span> 계약 템플릿 5종</div>
+          <div class="pfeat"><span class="pchk">✓</span> 템플릿 라이브러리</div>
+          <div class="pfeat"><span class="pchk">✓</span> Change Order 관리</div>
+          <div class="pfeat"><span class="pchk">✓</span> 매출 대시보드</div>
+          <div class="pfeat"><span class="pno">✗</span> <span style="color:var(--t3)">팀 계정 (멤버 초대)</span></div>
+        </div>
+        <div class="pcta"><a href="#waitlist" class="btn btn-primary btn-block">얼리 액세스 신청</a></div>
+      </div>
+      <div class="pcard rev d3">
+        <div><div class="ptier">Studio</div><div class="pamount"><span class="psym">₩</span><span class="pnum" data-m="69,000" data-y="55,200">69,000</span><span class="pper">/월</span></div></div>
+        <p class="pdesc">팀으로 운영하는 에이전시와 여러 프로젝트를 동시에 관리하는 스튜디오를 위한 플랜.</p>
+        <div class="pdivider"></div>
+        <div class="pfeats">
+          <div class="pfeat"><span class="pchk">✓</span> Pro 플랜 전체 포함</div>
+          <div class="pfeat"><span class="pchk">✓</span> 팀 멤버 5명 포함</div>
+          <div class="pfeat"><span class="pchk">✓</span> 멤버별 권한 설정</div>
+          <div class="pfeat"><span class="pchk">✓</span> 고급 매출 분석</div>
+          <div class="pfeat"><span class="pchk">✓</span> 커스텀 계약 조항</div>
+          <div class="pfeat"><span class="pchk">✓</span> 우선 이메일 지원</div>
+        </div>
+        <div class="pcta"><a href="#waitlist" class="btn btn-ghost btn-block">얼리 액세스 신청</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FAQ ═══════════ -->
+<section class="sec" id="faq">
+  <div class="w">
+    <div class="sec-hd rev">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="h2">자주 묻는 질문</h2>
+    </div>
+    <div class="faq-wrap rev">
+      <div class="faq-item">
+        <div class="faq-q">전자서명은 법적 효력이 있나요?<span class="faq-ic">+</span></div>
+        <div class="faq-a">전자서명법 제3조에 의거하여 법적 효력을 가집니다. 서명 시 타임스탬프·IP·이력이 기록되어 분쟁 시 증거로 활용 가능합니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">클라이언트도 계정이 필요한가요?<span class="faq-ic">+</span></div>
+        <div class="faq-a">아닙니다. 클라이언트는 별도 회원가입 없이 전송된 링크만으로 견적을 확인하고 서명할 수 있습니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">기존 엑셀·노션 데이터를 가져올 수 있나요?<span class="faq-ic">+</span></div>
+        <div class="faq-a">CSV 형태로 프로젝트 및 기능 항목을 일괄 가져오기할 수 있습니다. 온보딩 지원도 제공합니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">계약서 조항을 직접 수정할 수 있나요?<span class="faq-ic">+</span></div>
+        <div class="faq-a">Pro 플랜은 추가 조항 텍스트 입력, Studio 플랜은 조항 세트 저장 및 프로젝트별 불러오기를 지원합니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">언제 출시 예정인가요?<span class="faq-ic">+</span></div>
+        <div class="faq-a">현재 MVP를 개발 중입니다. 얼리 액세스 신청자에게 베타 접근권을 가장 먼저 드리며, 정확한 일정은 이메일로 안내합니다.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ WAITLIST CTA ═══════════ -->
+<section class="cta-sec" id="waitlist">
+  <div class="cta-in rev">
+    <div class="early-chip"><span class="pulse"></span> 얼리 액세스 모집 중</div>
+    <h2 class="h2">지금 신청하고<br>가장 먼저 써보세요</h2>
+    <p class="body">출시 시 얼리 액세스 신청자에게 <strong style="color:var(--t1)">3개월 50% 할인</strong>을 제공합니다.</p>
+    <div class="early-benefit">
+      <div class="eb"><span class="eb-ico">✓</span> 스팸 없음</div>
+      <div class="eb"><span class="eb-ico">✓</span> 언제든 취소</div>
+      <div class="eb"><span class="eb-ico">✓</span> 얼리 액세스 50% 할인</div>
+    </div>
+    <div class="iform" id="ctaForm" style="max-width:440px;width:100%">
+      <input type="email" id="ctaEmail" placeholder="이메일 주소 입력">
+      <button type="button" id="ctaBtn">얼리버드 할인 신청하기 →</button>
+    </div>
+    <div class="form-ok" id="ctaOk" style="max-width:440px">
+      <span>✅</span><span>신청 완료! 출시 소식을 가장 먼저 전해드릴게요.</span>
+    </div>
+    <p class="form-hint"><span class="cnt" id="ctaCnt">247명</span> 이미 신청 완료</p>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="footer">
+  <div class="footer-in">
+    <div class="footer-top">
+      <div>
+        <div class="logo">
+          <div class="logo-mark"><svg width="18" height="14" viewBox="0 0 18 14" fill="none"><rect x="0" y="8" width="5" height="6" rx="1.2" fill="rgba(255,255,255,.65)"/><rect x="6.5" y="4" width="5" height="10" rx="1.2" fill="rgba(255,255,255,.82)"/><rect x="13" y="0" width="5" height="14" rx="1.2" fill="#fff"/></svg></div>
+          <span class="logo-text">수주<span class="logo-text-ro">로</span></span>
+        </div>
+        <p class="f-brand-text">개발 외주 프리랜서와 스튜디오를 위한 견적·계약·정산 자동화 툴. 분쟁 없이, 노하우가 쌓이는.</p>
+      </div>
+      <div>
+        <p class="f-col-title">제품</p>
+        <ul class="f-links">
+          <li><a href="#pipeline">핵심 기능</a></li>
+          <li><a href="#mvp">화면 미리보기</a></li>
+          <li><a href="#pricing">요금제</a></li>
+          <li><a href="#">로드맵</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="f-col-title">리소스</p>
+        <ul class="f-links">
+          <li><a href="#">블로그</a></li>
+          <li><a href="#">개발 외주 계약 가이드</a></li>
+          <li><a href="#">도움말</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="f-col-title">회사</p>
+        <ul class="f-links">
+          <li><a href="#">소개</a></li>
+          <li><a href="#">문의</a></li>
+          <li><a href="#">이용약관</a></li>
+          <li><a href="#">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <div>
+        <p class="f-copy">© 2026 수주로. All rights reserved.</p>
+        <p class="f-biz" style="margin-top:6px;color:var(--t3);font-size:.72rem;line-height:1.8">
+          상호명: 온누리문방구 &nbsp;|&nbsp; 사업자등록번호: 892-02-03657 &nbsp;|&nbsp; 대표자: 김기완
+        </p>
+      </div>
+      <div class="f-socs">
+        <div class="f-soc">𝕏</div>
+        <div class="f-soc">in</div>
+        <div class="f-soc">K</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── Navbar ── */
+window.addEventListener('scroll', () =>
+  document.getElementById('nav').classList.toggle('on', scrollY > 20), {passive:true});
+
+/* ── Hamburger ── */
+const hbg = document.getElementById('hamburger');
+const mnav = document.getElementById('mobileNav');
+hbg.addEventListener('click', () => {
+  const open = hbg.classList.toggle('open');
+  mnav.classList.toggle('open', open);
+});
+document.querySelectorAll('.mobile-nav-link, .mobile-nav-cta a').forEach(a => {
+  a.addEventListener('click', () => {
+    hbg.classList.remove('open');
+    mnav.classList.remove('open');
+  });
+});
+
+/* ── Reveal ── */
+const io = new IntersectionObserver(
+  es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); }}),
+  {threshold:.1}
+);
+document.querySelectorAll('.rev').forEach(el => io.observe(el));
+
+/* ── Urgency progress bar ── */
+const MAX = 500, CURRENT = 247;
+setTimeout(() => {
+  const pct = (CURRENT / MAX) * 100;
+  document.getElementById('progFill').style.width = pct + '%';
+  document.getElementById('progLabel').textContent =
+    `얼리 액세스 ${CURRENT}/${MAX}명 신청 완료`;
+}, 800);
+
+/* ── FAQ ── */
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.closest('.faq-item'), open = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if(!open) item.classList.add('open');
+  });
+});
+
+/* ── Pricing toggle ── */
+document.getElementById('btnM').addEventListener('click', function(){
+  this.classList.add('on'); document.getElementById('btnY').classList.remove('on');
+  document.querySelectorAll('.pnum').forEach(el => el.textContent = el.dataset.m);
+});
+document.getElementById('btnY').addEventListener('click', function(){
+  this.classList.add('on'); document.getElementById('btnM').classList.remove('on');
+  document.querySelectorAll('.pnum').forEach(el => el.textContent = el.dataset.y);
+});
+
+/* ── Email signup (Formspree) ── */
+// ↓ formspree.io에서 폼 생성 후 엔드포인트 교체
+const FORMSPREE = 'https://formspree.io/f/mkokbwqw';
+
+let count = 247;
+const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+async function signup(emailId, formId, okId) {
+  const emailEl = document.getElementById(emailId);
+  const emailVal = emailEl.value.trim();
+  if(!re.test(emailVal)){
+    emailEl.focus();
+    emailEl.style.outline = '2px solid var(--c-q)';
+    setTimeout(() => emailEl.style.outline = '', 1400);
+    return;
+  }
+  const btn = document.getElementById(formId).querySelector('button');
+  const origText = btn.textContent;
+  btn.disabled = true; btn.textContent = '처리 중…';
+  try {
+    const res = await fetch(FORMSPREE, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json','Accept':'application/json'},
+      body: JSON.stringify({ email: emailVal, _subject: '수주로 얼리 액세스 신청', source: formId })
+    });
+    if(res.ok){
+      document.getElementById(formId).style.display = 'none';
+      document.getElementById(okId).classList.add('show');
+      count++;
+      document.querySelectorAll('.cnt').forEach(el => el.textContent = count + '명');
+      const pct = (count / 500) * 100;
+      const pf = document.getElementById('progFill');
+      if(pf) pf.style.width = pct + '%';
+      document.getElementById('progLabel').textContent = `얼리 액세스 ${count}/500명 신청 완료`;
+    } else {
+      btn.disabled = false; btn.textContent = origText;
+      emailEl.style.outline = '2px solid #e55';
+      setTimeout(() => emailEl.style.outline = '', 1400);
+    }
+  } catch(e){
+    btn.disabled = false; btn.textContent = origText;
+  }
+}
+
+/* ── Orbital Chaos Animation ── */
+(function(){
+  const arena = document.getElementById('orbitArena');
+  if(!arena) return;
+  const orbs = [0,1,2,3].map(i => document.getElementById('orb'+i));
+
+  // [rx-fraction, ry-fraction, angular-speed rad/s, start-phase, wobble-fraction]
+  // rx/ry are fractions of the arena half-width/half-height
+  // Negative speed = counter-clockwise
+  const cfgs = [
+    [0.66, 0.30,  0.88, 0.25, 0.055],  // 엑셀: wide flat ellipse, slow CW
+    [0.40, 0.70, -1.10, 2.05, 0.065],  // 한글: tall narrow, medium CCW
+    [0.58, 0.42,  1.38, 3.90, 0.045],  // 노션: medium, fast CW
+    [0.32, 0.65, -0.72, 1.10, 0.075],  // 카톡: compact, slow CCW
+  ];
+
+  let t0 = null;
+  function frame(ts){
+    if(!t0) t0 = ts;
+    const t = (ts - t0) * 0.001;
+    const hw = arena.offsetWidth  * 0.5;
+    const hh = arena.offsetHeight * 0.5;
+    cfgs.forEach(([rxF, ryF, spd, phi, wbl], i) => {
+      const angle  = phi + spd * t;
+      const wobble = 1 + wbl * Math.sin(t * 1.4 + i * 1.9);
+      const x = hw + hw * rxF * wobble * Math.cos(angle);
+      const y = hh + hh * ryF * wobble * Math.sin(angle);
+      orbs[i].style.left = x + 'px';
+      orbs[i].style.top  = y + 'px';
+    });
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* Legacy canvas removed — replaced with desk scene */
+
+document.getElementById('heroBtn').addEventListener('click', () => signup('heroEmail','heroForm','heroOk'));
+document.getElementById('heroEmail').addEventListener('keydown', e => { if(e.key==='Enter') signup('heroEmail','heroForm','heroOk'); });
+document.getElementById('ctaBtn').addEventListener('click', () => signup('ctaEmail','ctaForm','ctaOk'));
+document.getElementById('ctaEmail').addEventListener('keydown', e => { if(e.key==='Enter') signup('ctaEmail','ctaForm','ctaOk'); });
+</script>
+</body>
+</html>

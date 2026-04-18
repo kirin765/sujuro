@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1100, initial-scale=1.0">
+  <title>수주로 — 커머스 플랫폼 구축</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <style>
+    :root {
+      --bg:       #F4F6FA;
+      --surface:  #FFFFFF;
+      --border:   #E4E8F0;
+      --border2:  #CDD4E4;
+      --t1:       #1A1F36;
+      --t2:       #4A5578;
+      --t3:       #8892B0;
+      --t4:       #C2CBDF;
+      --c-q:      #FF5520;
+      --c-q-bg:   #FFF2EE;
+      --c-q-bd:   #FFCEBA;
+      --c-k:      #3B7EF8;
+      --c-k-bg:   #EEF4FF;
+      --c-k-bd:   #BDD0FF;
+      --c-p:      #0BBFA8;
+      --c-p-bg:   #EDFAF8;
+      --c-p-bd:   #9CE8E0;
+      --c-green:  #16A34A;
+      --c-green-bg: #F0FDF4;
+      --c-green-bd: #BBF7D0;
+      --c-orange: #EA7216;
+      --c-orange-bg: #FFF7ED;
+      --c-orange-bd: #FED7AA;
+      --sidebar-w: 220px;
+      --topbar-h: 52px;
+      --sans: 'Pretendard', -apple-system, sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+      --r: 8px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; }
+    body {
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--t1);
+      background: var(--bg);
+      line-height: 1.5;
+    }
+
+    /* ─── APP SHELL ─────────────────────────── */
+    .app {
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* ─── SIDEBAR ───────────────────────────── */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .sidebar-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 16px;
+      height: var(--topbar-h);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .logo-mark {
+      width: 28px; height: 28px;
+      border-radius: 7px;
+      background: var(--c-q);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 9px; font-weight: 800; color: #fff;
+      letter-spacing: -.02em; flex-shrink: 0;
+    }
+    .logo-text { font-size: 14px; font-weight: 800; color: var(--t1); letter-spacing: -.03em; }
+
+    .sidebar-section {
+      padding: 12px 10px 8px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--t3);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .sidebar-project {
+      margin: 4px 8px 8px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .sidebar-project:hover { background: #EEF1F8; }
+    .sp-name { font-size: 12px; font-weight: 700; color: var(--t1); margin-bottom: 4px; word-break: keep-all; }
+    .sp-meta { display: flex; align-items: center; gap: 6px; }
+    .sp-client { font-size: 11px; color: var(--t3); }
+    .sp-badge {
+      font-size: 10px; font-weight: 700;
+      padding: 1px 6px; border-radius: 100px;
+      background: var(--c-q-bg); color: var(--c-q); border: 1px solid var(--c-q-bd);
+    }
+
+    .sidebar-nav { display: flex; flex-direction: column; gap: 1px; padding: 0 8px 8px; }
+    .nav-item {
+      display: flex; align-items: center; gap: 9px;
+      padding: 8px 10px; border-radius: 7px;
+      font-size: 12.5px; font-weight: 500; color: var(--t2);
+      cursor: pointer; transition: all .15s; user-select: none;
+    }
+    .nav-item:hover { background: var(--bg); color: var(--t1); }
+    .nav-item.active { background: var(--c-q-bg); color: var(--c-q); font-weight: 700; }
+    .nav-item.active .nav-ico { opacity: 1; }
+    .nav-ico { font-size: 14px; width: 16px; text-align: center; flex-shrink: 0; opacity: .6; }
+    .nav-badge {
+      margin-left: auto;
+      font-size: 10px; font-weight: 700;
+      padding: 1px 6px; border-radius: 100px;
+      background: var(--c-q); color: #fff;
+    }
+
+    .sidebar-divider { height: 1px; background: var(--border); margin: 8px 8px; }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; gap: 9px;
+      flex-shrink: 0;
+    }
+    .sf-avatar {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: linear-gradient(135deg, #FF5520, #FF8C5A);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; color: #fff; flex-shrink: 0;
+    }
+    .sf-name { font-size: 12px; font-weight: 600; color: var(--t1); }
+    .sf-role { font-size: 10px; color: var(--t3); }
+
+    /* ─── MAIN AREA ─────────────────────────── */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* ─── TOPBAR ────────────────────────────── */
+    .topbar {
+      height: var(--topbar-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .topbar-breadcrumb {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 12px; color: var(--t3);
+    }
+    .breadcrumb-sep { color: var(--t4); }
+    .breadcrumb-cur { color: var(--t1); font-weight: 600; }
+
+    .topbar-tabs {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      margin-left: auto;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+    }
+    .ttab {
+      display: flex; align-items: center; gap: 6px;
+      padding: 5px 14px;
+      border-radius: 7px;
+      font-size: 12px; font-weight: 600;
+      cursor: pointer;
+      transition: all .18s;
+      color: var(--t3);
+      border: none; background: transparent;
+      font-family: var(--sans);
+      white-space: nowrap;
+    }
+    .ttab:hover { color: var(--t1); background: rgba(0,0,0,.04); }
+    .ttab.active { background: var(--surface); color: var(--t1); box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+    .ttab.active.q { color: var(--c-q); }
+    .ttab.active.k { color: var(--c-k); }
+    .ttab.active.p { color: var(--c-p); }
+    .tab-dot {
+      width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+    }
+    .ttab.active.q .tab-dot { background: var(--c-q); }
+    .ttab.active.k .tab-dot { background: var(--c-k); }
+    .ttab.active.p .tab-dot { background: var(--c-p); }
+
+    .topbar-actions { display: flex; align-items: center; gap: 8px; margin-left: 16px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 7px;
+      font-size: 12px; font-weight: 600;
+      cursor: pointer; border: none;
+      font-family: var(--sans); transition: all .15s;
+      white-space: nowrap;
+    }
+    .btn-ghost {
+      background: transparent; color: var(--t2);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { background: var(--bg); color: var(--t1); }
+    .btn-primary {
+      background: var(--c-q); color: #fff;
+      box-shadow: 0 1px 3px rgba(255,85,32,.3);
+    }
+    .btn-primary:hover { background: #E84B1A; }
+    .btn-blue {
+      background: var(--c-k); color: #fff;
+      box-shadow: 0 1px 3px rgba(59,126,248,.3);
+    }
+    .btn-blue:hover { background: #2A6DE8; }
+    .btn-teal {
+      background: var(--c-p); color: #fff;
+      box-shadow: 0 1px 3px rgba(11,191,168,.3);
+    }
+    .btn-teal:hover { background: #09A891; }
+    .btn-sm { padding: 4px 10px; font-size: 11px; }
+
+    /* ─── PANEL AREA ────────────────────────── */
+    .panels {
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+    }
+    .panel {
+      position: absolute;
+      inset: 0;
+      overflow-y: auto;
+      padding: 28px;
+      display: none;
+    }
+    .panel.active { display: block; }
+
+    /* ─── DOCUMENT WRAPPER ──────────────────── */
+    .doc-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 2px 16px rgba(0,0,0,.06), 0 1px 3px rgba(0,0,0,.04);
+      overflow: hidden;
+    }
+
+    /* ─── QUOTE DOCUMENT ────────────────────── */
+    .doc-header {
+      padding: 28px 32px 20px;
+      border-bottom: 2px solid var(--t1);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+    }
+    .doc-title-area { }
+    .doc-title { font-size: 20px; font-weight: 900; letter-spacing: -.02em; margin-bottom: 16px; color: var(--t1); }
+    .doc-meta { display: flex; flex-direction: column; gap: 6px; }
+    .doc-meta-row { display: flex; align-items: baseline; gap: 8px; font-size: 12.5px; }
+    .doc-meta-label { font-weight: 700; color: var(--t1); min-width: 80px; display: flex; align-items: center; gap: 4px; }
+    .doc-meta-label::before { content: '■'; font-size: 8px; color: var(--t1); }
+    .doc-meta-value { color: var(--t2); }
+
+    .doc-stamp {
+      border: 1.5px solid var(--t1);
+      border-radius: var(--r);
+      padding: 14px 18px;
+      text-align: right;
+      min-width: 180px;
+      flex-shrink: 0;
+    }
+    .doc-stamp-company { font-size: 13px; font-weight: 800; margin-bottom: 4px; }
+    .doc-stamp-addr { font-size: 11px; color: var(--t2); line-height: 1.6; }
+    .doc-stamp-ceo { font-size: 12px; font-weight: 700; margin-top: 8px; display: flex; justify-content: flex-end; align-items: center; gap: 6px; }
+    .stamp-seal {
+      width: 28px; height: 28px; border-radius: 50%;
+      border: 1.5px solid var(--t1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 9px; font-weight: 700; color: var(--t1);
+    }
+
+    .doc-total-box {
+      margin: 20px 32px;
+      padding: 14px 20px;
+      border: 1.5px solid var(--t1);
+      border-radius: var(--r);
+      text-align: center;
+    }
+    .doc-total-label { font-size: 14px; font-weight: 800; letter-spacing: -.01em; }
+    .doc-total-note { font-size: 11px; color: var(--t2); margin-left: 8px; font-weight: 500; }
+
+    .doc-section-title {
+      padding: 0 32px 8px;
+      font-size: 12.5px; font-weight: 700;
+      color: var(--t1);
+    }
+
+    /* Quote table */
+    .quote-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .quote-table th {
+      background: #F0F3FA;
+      border: 1px solid var(--border2);
+      padding: 8px 10px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--t1);
+      white-space: nowrap;
+    }
+    .quote-table td {
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      color: var(--t2);
+      vertical-align: middle;
+    }
+    .quote-table td.center { text-align: center; }
+    .quote-table td.right { text-align: right; font-family: var(--mono); font-size: 11.5px; }
+    .quote-table td.cat {
+      font-weight: 700; color: var(--t1);
+      background: #FAFBFD;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .quote-table tr.subtotal td {
+      background: #F0F3FA;
+      font-weight: 700;
+      color: var(--t1);
+    }
+    .quote-table tr.vat td {
+      background: #FAFBFD;
+      color: var(--t2);
+      font-weight: 600;
+    }
+    .quote-table tr.grand td {
+      background: var(--t1);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .grade-badge {
+      display: inline-block;
+      padding: 1px 6px; border-radius: 4px;
+      font-size: 10px; font-weight: 700;
+      background: var(--c-k-bg); color: var(--c-k); border: 1px solid var(--c-k-bd);
+    }
+    .grade-badge.junior {
+      background: var(--c-p-bg); color: var(--c-p); border-color: var(--c-p-bd);
+    }
+
+    .doc-table-wrap { padding: 0 32px 20px; }
+
+    .doc-notes {
+      padding: 16px 32px 24px;
+      border-top: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .doc-note { font-size: 12px; color: var(--t2); display: flex; align-items: baseline; gap: 6px; }
+    .doc-note::before { content: '■'; font-size: 8px; color: var(--t2); flex-shrink: 0; }
+
+    .doc-actions {
+      padding: 16px 32px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .doc-actions-label { font-size: 11.5px; color: var(--t3); margin-right: auto; }
+    .auto-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 10px; border-radius: 100px;
+      font-size: 11px; font-weight: 700;
+      background: var(--c-p-bg); color: var(--c-p); border: 1px solid var(--c-p-bd);
+    }
+    .auto-badge::before { content: '⚡'; font-size: 10px; }
+
+    /* ─── CONTRACT DOCUMENT ─────────────────── */
+    .contract-doc { padding: 32px; }
+    .contract-title {
+      text-align: center;
+      font-size: 18px; font-weight: 900;
+      letter-spacing: -.01em;
+      margin-bottom: 6px;
+    }
+    .contract-subtitle {
+      text-align: center;
+      font-size: 12px; color: var(--t3);
+      margin-bottom: 28px;
+    }
+    .contract-parties {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 12px; margin-bottom: 24px;
+    }
+    .party-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 14px 16px;
+    }
+    .party-role {
+      font-size: 10px; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .party-role.gap { color: var(--c-k); }
+    .party-role.eul { color: var(--c-q); }
+    .party-row { display: flex; gap: 8px; margin-bottom: 4px; font-size: 12px; }
+    .party-label { color: var(--t3); min-width: 52px; flex-shrink: 0; }
+    .party-value { color: var(--t1); font-weight: 600; }
+    .autofill-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 10px; font-weight: 700;
+      padding: 1px 6px; border-radius: 4px;
+      background: var(--c-p-bg); color: var(--c-p); border: 1px solid var(--c-p-bd);
+      margin-left: 4px;
+    }
+
+    .contract-articles { display: flex; flex-direction: column; gap: 0; }
+    .article {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .article:last-child { border-bottom: none; }
+    .article-title {
+      font-size: 13px; font-weight: 800; color: var(--t1);
+      margin-bottom: 8px;
+    }
+    .article-body { font-size: 12px; color: var(--t2); line-height: 1.7; word-break: keep-all; }
+    .article-highlight {
+      background: var(--c-k-bg); border: 1px solid var(--c-k-bd);
+      border-radius: 6px; padding: 10px 14px; margin-top: 8px;
+      font-size: 12px; color: var(--t1); font-weight: 600;
+    }
+    .article-table {
+      width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 12px;
+    }
+    .article-table th {
+      background: #F0F3FA; border: 1px solid var(--border2);
+      padding: 7px 10px; font-weight: 700; text-align: center; color: var(--t1);
+    }
+    .article-table td {
+      border: 1px solid var(--border);
+      padding: 7px 10px; color: var(--t2); text-align: center;
+    }
+    .article-table td.amount { font-family: var(--mono); font-weight: 700; color: var(--t1); }
+
+    .contract-sign {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 2px solid var(--t1);
+    }
+    .sign-title { font-size: 13px; font-weight: 800; text-align: center; margin-bottom: 20px; }
+    .sign-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .sign-block {
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .sign-role { font-size: 11px; font-weight: 700; color: var(--t3); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 4px; }
+    .sign-name { font-size: 13px; font-weight: 700; color: var(--t1); display: flex; align-items: center; gap: 8px; }
+    .sign-status {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11px; font-weight: 700;
+      padding: 3px 10px; border-radius: 100px;
+    }
+    .sign-status.done { background: var(--c-green-bg); color: var(--c-green); border: 1px solid var(--c-green-bd); }
+    .sign-status.pending { background: var(--c-orange-bg); color: var(--c-orange); border: 1px solid var(--c-orange-bd); }
+    .sign-date { font-size: 11px; color: var(--t3); font-family: var(--mono); }
+
+    /* ─── PAYMENT PANEL ─────────────────────── */
+    .payment-layout {
+      max-width: 860px; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+
+    .payment-summary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.05);
+    }
+    .ps-title { font-size: 14px; font-weight: 800; margin-bottom: 16px; }
+    .ps-bar-wrap { margin-bottom: 14px; }
+    .ps-bar-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--t3); margin-bottom: 6px; }
+    .ps-bar {
+      height: 10px; border-radius: 100px;
+      background: var(--border);
+      overflow: hidden; position: relative;
+    }
+    .ps-bar-fill {
+      position: absolute; left: 0; top: 0; bottom: 0;
+      border-radius: 100px;
+      background: linear-gradient(90deg, var(--c-green) 0%, var(--c-p) 100%);
+      width: 30%;
+      transition: width .8s ease;
+    }
+    .ps-amounts { display: flex; gap: 28px; }
+    .ps-amount { display: flex; flex-direction: column; gap: 3px; }
+    .ps-amount-label { font-size: 11px; color: var(--t3); }
+    .ps-amount-val { font-size: 18px; font-weight: 800; font-family: var(--mono); color: var(--t1); }
+    .ps-amount-val.received { color: var(--c-green); }
+    .ps-amount-val.remaining { color: var(--c-orange); }
+
+    .payment-stages { display: flex; flex-direction: column; gap: 12px; }
+    .pstage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      display: flex; align-items: center; gap: 20px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.04);
+      transition: box-shadow .2s;
+    }
+    .pstage:hover { box-shadow: 0 3px 12px rgba(0,0,0,.08); }
+    .pstage.done { border-left: 3px solid var(--c-green); }
+    .pstage.ongoing { border-left: 3px solid var(--c-orange); }
+    .pstage.upcoming { border-left: 3px solid var(--border2); }
+
+    .pstage-num {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 800;
+      flex-shrink: 0;
+    }
+    .pstage.done .pstage-num { background: var(--c-green-bg); color: var(--c-green); border: 1.5px solid var(--c-green-bd); }
+    .pstage.ongoing .pstage-num { background: var(--c-orange-bg); color: var(--c-orange); border: 1.5px solid var(--c-orange-bd); }
+    .pstage.upcoming .pstage-num { background: var(--bg); color: var(--t3); border: 1.5px solid var(--border2); }
+
+    .pstage-info { flex: 1; }
+    .pstage-name { font-size: 13px; font-weight: 800; margin-bottom: 3px; }
+    .pstage-desc { font-size: 11.5px; color: var(--t3); }
+    .pstage-date { font-size: 11px; color: var(--t3); font-family: var(--mono); margin-top: 2px; }
+
+    .pstage-amount {
+      text-align: right; flex-shrink: 0;
+    }
+    .pstage-pct { font-size: 11px; color: var(--t3); margin-bottom: 2px; }
+    .pstage-val { font-size: 17px; font-weight: 800; font-family: var(--mono); color: var(--t1); }
+    .pstage-val.done { color: var(--c-green); }
+    .pstage-val.ongoing { color: var(--c-orange); }
+
+    .pstage-status { flex-shrink: 0; display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+    .status-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 12px; border-radius: 100px;
+      font-size: 11.5px; font-weight: 700;
+    }
+    .status-badge.done { background: var(--c-green-bg); color: var(--c-green); border: 1px solid var(--c-green-bd); }
+    .status-badge.ongoing { background: var(--c-orange-bg); color: var(--c-orange); border: 1px solid var(--c-orange-bd); }
+    .status-badge.upcoming { background: var(--bg); color: var(--t3); border: 1px solid var(--border2); }
+    .btn-invoice { font-size: 11px; }
+
+    /* ─── AUTO-CONNECT BANNER ───────────────── */
+    .auto-connect-banner {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 14px;
+      background: var(--c-p-bg);
+      border: 1px solid var(--c-p-bd);
+      border-radius: var(--r);
+      margin-bottom: 16px;
+      font-size: 12px; color: var(--t1);
+    }
+    .ac-icon { font-size: 16px; flex-shrink: 0; }
+    .ac-text strong { font-weight: 700; color: var(--c-p); }
+    .ac-time { margin-left: auto; font-size: 11px; color: var(--t3); font-family: var(--mono); white-space: nowrap; }
+
+    /* ─── SCROLLBAR ─────────────────────────── */
+    .panel::-webkit-scrollbar { width: 6px; }
+    .panel::-webkit-scrollbar-track { background: transparent; }
+    .panel::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+    .panel::-webkit-scrollbar-thumb:hover { background: var(--t4); }
+  </style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">수주</div>
+      <span class="logo-text">수주로</span>
+    </div>
+
+    <div style="padding: 12px 8px 4px;">
+      <div class="sidebar-project">
+        <div class="sp-name">커머스 플랫폼 구축</div>
+        <div class="sp-meta">
+          <span class="sp-client">㈜그린테크</span>
+          <span class="sp-badge">진행 중</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="sidebar-section">문서</p>
+    <nav class="sidebar-nav">
+      <div class="nav-item active" data-tab="quote" onclick="switchTab('quote', this)">
+        <span class="nav-ico">📋</span> 견적서
+      </div>
+      <div class="nav-item" data-tab="contract" onclick="switchTab('contract', this)">
+        <span class="nav-ico">📄</span> 계약서
+        <span class="nav-badge" id="contract-badge">1</span>
+      </div>
+      <div class="nav-item" data-tab="payment" onclick="switchTab('payment', this)">
+        <span class="nav-ico">💰</span> 정산 현황
+      </div>
+    </nav>
+
+    <div class="sidebar-divider"></div>
+    <p class="sidebar-section">관리</p>
+    <nav class="sidebar-nav">
+      <div class="nav-item" style="cursor:default; opacity:.5;">
+        <span class="nav-ico">📁</span> 프로젝트 목록
+      </div>
+      <div class="nav-item" style="cursor:default; opacity:.5;">
+        <span class="nav-ico">📬</span> 발송 내역
+      </div>
+      <div class="nav-item" style="cursor:default; opacity:.5;">
+        <span class="nav-ico">⚙️</span> 설정
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sf-avatar">김</div>
+      <div>
+        <div class="sf-name">김기완</div>
+        <div class="sf-role">온누리 개발스튜디오</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ═══ MAIN AREA ═══ -->
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-breadcrumb">
+        <span>프로젝트</span>
+        <span class="breadcrumb-sep">›</span>
+        <span>커머스 플랫폼 구축</span>
+        <span class="breadcrumb-sep">›</span>
+        <span class="breadcrumb-cur" id="breadcrumb-cur">견적서</span>
+      </div>
+
+      <div class="topbar-tabs">
+        <button class="ttab active q" id="ttab-quote" onclick="switchTab('quote', null)">
+          <span class="tab-dot"></span> 견적서
+        </button>
+        <button class="ttab k" id="ttab-contract" onclick="switchTab('contract', null)">
+          <span class="tab-dot"></span> 계약서
+        </button>
+        <button class="ttab p" id="ttab-payment" onclick="switchTab('payment', null)">
+          <span class="tab-dot"></span> 정산
+        </button>
+      </div>
+
+      <div class="topbar-actions" id="topbar-actions-quote">
+        <button class="btn btn-ghost btn-sm">🔗 링크 공유</button>
+        <button class="btn btn-ghost btn-sm">⬇ PDF</button>
+        <button class="btn btn-primary btn-sm" onclick="switchTab('contract', null)">계약서 생성 →</button>
+      </div>
+      <div class="topbar-actions" id="topbar-actions-contract" style="display:none;">
+        <button class="btn btn-ghost btn-sm">🔗 링크 공유</button>
+        <button class="btn btn-ghost btn-sm">⬇ PDF</button>
+        <button class="btn btn-blue btn-sm">전자서명 요청 →</button>
+      </div>
+      <div class="topbar-actions" id="topbar-actions-payment" style="display:none;">
+        <button class="btn btn-ghost btn-sm">📊 보고서</button>
+        <button class="btn btn-teal btn-sm">세금계산서 발행</button>
+      </div>
+    </div>
+
+    <!-- ═══ PANELS ═══ -->
+    <div class="panels">
+
+      <!-- QUOTE PANEL -->
+      <div class="panel active" id="panel-quote">
+        <div class="doc-wrap">
+
+          <div class="doc-header">
+            <div class="doc-title-area">
+              <div class="doc-title">견 적 서</div>
+              <div class="doc-meta">
+                <div class="doc-meta-row">
+                  <span class="doc-meta-label">수&nbsp;&nbsp;&nbsp;신</span>
+                  <span class="doc-meta-value">㈜그린테크 귀하</span>
+                </div>
+                <div class="doc-meta-row">
+                  <span class="doc-meta-label">견적일자</span>
+                  <span class="doc-meta-value">2025년 09월 01일</span>
+                </div>
+                <div class="doc-meta-row">
+                  <span class="doc-meta-label">유효기간</span>
+                  <span class="doc-meta-value">견적일로부터 30일</span>
+                </div>
+                <div class="doc-meta-row">
+                  <span class="doc-meta-label">프로젝트명</span>
+                  <span class="doc-meta-value">커머스 플랫폼 구축 프로젝트</span>
+                </div>
+              </div>
+            </div>
+            <div class="doc-stamp">
+              <div class="doc-stamp-company">온누리 개발스튜디오</div>
+              <div class="doc-stamp-addr">서울시 마포구 월드컵북로 400<br>대표 김기완</div>
+              <div class="doc-stamp-ceo">
+                대표이사 &nbsp; 김 기 완
+                <div class="stamp-seal">인</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="doc-total-box">
+            <span class="doc-total-label">총 견적 : 일금 육천이백칠십만원 정 (₩62,700,000)</span>
+            <span class="doc-total-note">부가세 포함 / 십만원 이하 절사</span>
+          </div>
+
+          <p class="doc-section-title">- 견적을 아래와 같이 제출합니다.</p>
+
+          <div class="doc-table-wrap">
+            <table class="quote-table">
+              <thead>
+                <tr>
+                  <th style="width:90px;">항목</th>
+                  <th>세부항목</th>
+                  <th style="width:60px;">인력<br>등급</th>
+                  <th style="width:90px;">인건비</th>
+                  <th style="width:54px;">투입<br>인력</th>
+                  <th style="width:54px;">M/M</th>
+                  <th style="width:70px;">투입<br>기간(월)</th>
+                  <th style="width:110px;">금액(단위:원)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- 사업관리 -->
+                <tr>
+                  <td class="cat" rowspan="1">사업관리</td>
+                  <td>Project Manager<br><span style="font-size:11px;color:var(--t3)">프로젝트 총괄 및 일정 관리</span></td>
+                  <td class="center"><span class="grade-badge">중급</span></td>
+                  <td class="right">5,984,698</td>
+                  <td class="center">1</td>
+                  <td class="center">0.5</td>
+                  <td class="center">2.5</td>
+                  <td class="right" style="font-weight:700;color:var(--t1);">7,480,873</td>
+                </tr>
+                <!-- 기획/설계 -->
+                <tr>
+                  <td class="cat" rowspan="1">기획/설계</td>
+                  <td>서비스 기획 / IA · UX 설계<br><span style="font-size:11px;color:var(--t3)">Story Board 제작 포함</span></td>
+                  <td class="center"><span class="grade-badge">중급</span></td>
+                  <td class="right">5,984,698</td>
+                  <td class="center">1</td>
+                  <td class="center">1.0</td>
+                  <td class="center">1.5</td>
+                  <td class="right" style="font-weight:700;color:var(--t1);">8,977,047</td>
+                </tr>
+                <!-- 디자인 -->
+                <tr>
+                  <td class="cat" rowspan="2">디자인</td>
+                  <td>UI Style Guide / Main·Sub 페이지</td>
+                  <td class="center"><span class="grade-badge">중급</span></td>
+                  <td class="right">5,984,698</td>
+                  <td class="center">1</td>
+                  <td class="center">1.0</td>
+                  <td class="center">1.5</td>
+                  <td class="right">8,977,047</td>
+                </tr>
+                <tr>
+                  <td>UI 컴포넌트 / 반응형 디자인</td>
+                  <td class="center"><span class="grade-badge junior">초급</span></td>
+                  <td class="right">4,668,149</td>
+                  <td class="center">1</td>
+                  <td class="center">1.0</td>
+                  <td class="center">1.5</td>
+                  <td class="right">7,002,224</td>
+                </tr>
+                <!-- 프론트엔드 -->
+                <tr>
+                  <td class="cat" rowspan="2">프론트엔드</td>
+                  <td>React · Next.js 개발</td>
+                  <td class="center"><span class="grade-badge">중급</span></td>
+                  <td class="right">5,984,698</td>
+                  <td class="center">1</td>
+                  <td class="center">1.0</td>
+                  <td class="center">3.0</td>
+                  <td class="right" style="font-weight:700;color:var(--t1);">17,954,094</td>
+                </tr>
+                <tr>
+                  <td>반응형 퍼블리싱 / HTML Coding</td>
+                  <td class="center"><span class="grade-badge junior">초급</span></td>
+                  <td class="right">4,668,149</td>
+                  <td class="center">1</td>
+                  <td class="center">1.0</td>
+                  <td class="center">2.0</td>
+                  <td class="right">9,336,298</td>
+                </tr>
+                <!-- 백엔드 -->
+                <tr>
+                  <td class="cat" rowspan="2">백엔드</td>
+                  <td>Node.js API 서버 개발</td>
+                  <td class="center"><span class="grade-badge">중급</span></td>
+                  <td class="right">5,984,698</td>
+                  <td class="center">1</td>
+                  <td class="center">1.0</td>
+                  <td class="center">2.5</td>
+                  <td class="right" style="font-weight:700;color:var(--t1);">14,961,745</td>
+                </tr>
+                <tr>
+                  <td>Database 설계 / 서버 인프라 구성</td>
+                  <td class="center"><span class="grade-badge">중급</span></td>
+                  <td class="right">5,984,698</td>
+                  <td class="center">1</td>
+                  <td class="center">0.5</td>
+                  <td class="center">1.0</td>
+                  <td class="right">2,992,349</td>
+                </tr>
+                <!-- 합계 -->
+                <tr class="subtotal">
+                  <td colspan="7" style="text-align:center;">합 계</td>
+                  <td class="right">57,681,677</td>
+                </tr>
+                <tr class="vat">
+                  <td colspan="7" style="text-align:center;">부가세 (10%)</td>
+                  <td class="right">5,768,168</td>
+                </tr>
+                <tr class="grand">
+                  <td colspan="7" style="text-align:center;letter-spacing:.05em;">제 안 가</td>
+                  <td class="right">62,700,000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="doc-notes">
+            <div class="doc-note">커머스 플랫폼 구축 프로젝트에 대한 견적입니다.</div>
+            <div class="doc-note">스펙에 따라 견적비용이 수정될 수 있습니다.</div>
+            <div class="doc-note">부가세는 포함되어 있습니다.</div>
+            <div class="doc-note">본 견적서의 유효기간은 발행일로부터 30일입니다.</div>
+          </div>
+
+          <div class="doc-actions">
+            <span class="doc-actions-label">다음 단계로 진행하세요</span>
+            <button class="btn btn-ghost btn-sm">🔗 링크로 공유</button>
+            <button class="btn btn-ghost btn-sm">⬇ PDF 저장</button>
+            <button class="btn btn-primary btn-sm" onclick="switchTab('contract', null)">
+              ⚡ 계약서 자동 생성 →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTRACT PANEL -->
+      <div class="panel" id="panel-contract">
+        <div class="doc-wrap">
+          <div class="contract-doc">
+
+            <div class="auto-connect-banner">
+              <span class="ac-icon">⚡</span>
+              <span class="ac-text"><strong>견적서에서 자동 입력됨</strong> — 프로젝트명, 금액, 당사자 정보가 자동으로 반영되었습니다.</span>
+              <span class="ac-time">2025.09.01 14:32</span>
+            </div>
+
+            <div class="contract-title">소프트웨어 개발 용역 계약서</div>
+            <div class="contract-subtitle">본 계약서는 아래 당사자 간 체결한 소프트웨어 개발 용역에 관한 사항을 정합니다.</div>
+
+            <div class="contract-parties">
+              <div class="party-card">
+                <div class="party-role gap">甲 (발주사)</div>
+                <div class="party-row">
+                  <span class="party-label">회사명</span>
+                  <span class="party-value">㈜그린테크 <span class="autofill-badge">⚡자동</span></span>
+                </div>
+                <div class="party-row">
+                  <span class="party-label">대표자</span>
+                  <span class="party-value">이민준</span>
+                </div>
+                <div class="party-row">
+                  <span class="party-label">사업자번호</span>
+                  <span class="party-value">123-45-67890</span>
+                </div>
+                <div class="party-row">
+                  <span class="party-label">연락처</span>
+                  <span class="party-value">010-1234-5678</span>
+                </div>
+              </div>
+              <div class="party-card">
+                <div class="party-role eul">乙 (수주사)</div>
+                <div class="party-row">
+                  <span class="party-label">회사명</span>
+                  <span class="party-value">온누리 개발스튜디오 <span class="autofill-badge">⚡자동</span></span>
+                </div>
+                <div class="party-row">
+                  <span class="party-label">대표자</span>
+                  <span class="party-value">김기완 <span class="autofill-badge">⚡자동</span></span>
+                </div>
+                <div class="party-row">
+                  <span class="party-label">사업자번호</span>
+                  <span class="party-value">892-02-03657 <span class="autofill-badge">⚡자동</span></span>
+                </div>
+                <div class="party-row">
+                  <span class="party-label">연락처</span>
+                  <span class="party-value">010-9999-0000</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="contract-articles">
+              <div class="article">
+                <div class="article-title">제 1 조 (목적)</div>
+                <div class="article-body">
+                  본 계약은 甲이 乙에게 아래 소프트웨어 개발 용역을 의뢰하고, 乙이 이를 성실히 수행함에 있어 필요한 제반 사항을 규정함을 목적으로 한다.
+                  <div class="article-highlight">
+                    📌 프로젝트명: <strong>커머스 플랫폼 구축 프로젝트</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="article">
+                <div class="article-title">제 2 조 (계약금액 및 범위)</div>
+                <div class="article-body">
+                  본 계약의 용역 대금은 아래와 같으며, 견적서에 명시된 스펙 범위 내에서 진행한다. 스코프 변경 시 별도 협의를 통해 추가 견적을 산정한다.
+                  <div class="article-highlight" style="background:var(--c-q-bg);border-color:var(--c-q-bd);">
+                    💰 계약금액: <strong style="color:var(--c-q);">₩62,700,000</strong> (부가세 포함) <span class="autofill-badge">⚡자동</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="article">
+                <div class="article-title">제 3 조 (납기 및 일정)</div>
+                <div class="article-body">
+                  계약 체결일로부터 착수하여, 아래 일정에 따라 단계별로 납품한다.
+                  <table class="article-table">
+                    <thead>
+                      <tr><th>단계</th><th>내용</th><th>일정</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>기획·설계</td><td>IA, UX 설계, 스토리보드</td><td>2025.09.15</td></tr>
+                      <tr><td>디자인</td><td>UI 가이드, 화면 설계</td><td>2025.10.10</td></tr>
+                      <tr><td>개발 1차</td><td>프론트엔드 / 백엔드 개발</td><td>2025.11.20</td></tr>
+                      <tr><td>최종 납품</td><td>QA 완료, 배포, 인수인계</td><td>2025.12.15</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="article">
+                <div class="article-title">제 4 조 (대금 지급 조건)</div>
+                <div class="article-body">
+                  甲은 乙에게 아래 일정에 따라 용역 대금을 지급한다. <span class="autofill-badge">⚡자동</span>
+                  <table class="article-table">
+                    <thead>
+                      <tr><th>구분</th><th>지급 조건</th><th>비율</th><th>금액</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>계약금 (착수금)</td>
+                        <td>계약 체결 후 3영업일 이내</td>
+                        <td>30%</td>
+                        <td class="amount">₩18,810,000</td>
+                      </tr>
+                      <tr>
+                        <td>중도금</td>
+                        <td>중간 검수 완료 후 3영업일 이내</td>
+                        <td>40%</td>
+                        <td class="amount">₩25,080,000</td>
+                      </tr>
+                      <tr>
+                        <td>잔금</td>
+                        <td>최종 납품 및 검수 완료 후</td>
+                        <td>30%</td>
+                        <td class="amount">₩18,810,000</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="article">
+                <div class="article-title">제 5 조 (스코프 크리프 방지)</div>
+                <div class="article-body">
+                  계약 범위 외 추가 요청 사항은 별도 견적을 통해 처리하며, 구두 요청은 효력이 없다. 모든 변경 사항은 수주로 플랫폼을 통해 서면으로 확인한다.
+                </div>
+              </div>
+            </div>
+
+            <div class="contract-sign">
+              <div class="sign-title">위 계약의 성립을 증명하기 위하여 본 계약서 2부를 작성하여 각 1부씩 보관한다.</div>
+              <div class="sign-grid">
+                <div class="sign-block">
+                  <div class="sign-role">甲 (발주사)</div>
+                  <div class="sign-name">
+                    ㈜그린테크 이민준
+                    <span class="sign-status pending">⏳ 서명 대기</span>
+                  </div>
+                  <div class="sign-date">전자서명 링크 발송됨</div>
+                </div>
+                <div class="sign-block">
+                  <div class="sign-role">乙 (수주사)</div>
+                  <div class="sign-name">
+                    온누리 개발스튜디오 김기완
+                    <span class="sign-status done">✓ 서명 완료</span>
+                  </div>
+                  <div class="sign-date">2025.09.01 · 15:04</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- PAYMENT PANEL -->
+      <div class="panel" id="panel-payment">
+        <div class="payment-layout">
+
+          <div class="auto-connect-banner">
+            <span class="ac-icon">⚡</span>
+            <span class="ac-text"><strong>계약서에서 자동 생성됨</strong> — 지급 조건과 금액이 계약서 제4조에서 자동으로 반영되었습니다.</span>
+            <span class="ac-time">2025.09.01 15:05</span>
+          </div>
+
+          <div class="payment-summary">
+            <div class="ps-title">정산 현황 — 커머스 플랫폼 구축</div>
+            <div class="ps-bar-wrap">
+              <div class="ps-bar-labels">
+                <span>₩0</span>
+                <span id="ps-pct-label">30% 입금 완료</span>
+                <span>₩62,700,000</span>
+              </div>
+              <div class="ps-bar">
+                <div class="ps-bar-fill" id="ps-bar-fill"></div>
+              </div>
+            </div>
+            <div class="ps-amounts">
+              <div class="ps-amount">
+                <div class="ps-amount-label">총 계약금액</div>
+                <div class="ps-amount-val">62,700,000</div>
+              </div>
+              <div class="ps-amount">
+                <div class="ps-amount-label">입금 완료</div>
+                <div class="ps-amount-val received">18,810,000</div>
+              </div>
+              <div class="ps-amount">
+                <div class="ps-amount-label">잔여 금액</div>
+                <div class="ps-amount-val remaining">43,890,000</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="payment-stages">
+            <!-- Stage 1: Done -->
+            <div class="pstage done">
+              <div class="pstage-num">1</div>
+              <div class="pstage-info">
+                <div class="pstage-name">계약금 (착수금)</div>
+                <div class="pstage-desc">계약 체결 후 3영업일 이내 지급</div>
+                <div class="pstage-date">입금 확인: 2025.09.05</div>
+              </div>
+              <div class="pstage-amount">
+                <div class="pstage-pct">30%</div>
+                <div class="pstage-val done">18,810,000원</div>
+              </div>
+              <div class="pstage-status">
+                <span class="status-badge done">✓ 입금 완료</span>
+                <button class="btn btn-ghost btn-sm btn-invoice">세금계산서 ↗</button>
+              </div>
+            </div>
+
+            <!-- Stage 2: Ongoing -->
+            <div class="pstage ongoing">
+              <div class="pstage-num">2</div>
+              <div class="pstage-info">
+                <div class="pstage-name">중도금</div>
+                <div class="pstage-desc">중간 검수 완료 후 3영업일 이내</div>
+                <div class="pstage-date">예정일: 2025.11.23 &nbsp;·&nbsp; <strong style="color:var(--c-orange);">D-12</strong></div>
+              </div>
+              <div class="pstage-amount">
+                <div class="pstage-pct">40%</div>
+                <div class="pstage-val ongoing">25,080,000원</div>
+              </div>
+              <div class="pstage-status">
+                <span class="status-badge ongoing">⏳ 검수 진행 중</span>
+                <button class="btn btn-ghost btn-sm btn-invoice" style="opacity:.4;pointer-events:none;">세금계산서 ↗</button>
+              </div>
+            </div>
+
+            <!-- Stage 3: Upcoming -->
+            <div class="pstage upcoming">
+              <div class="pstage-num">3</div>
+              <div class="pstage-info">
+                <div class="pstage-name">잔금</div>
+                <div class="pstage-desc">최종 납품 및 검수 완료 후</div>
+                <div class="pstage-date">예정일: 2025.12.18</div>
+              </div>
+              <div class="pstage-amount">
+                <div class="pstage-pct">30%</div>
+                <div class="pstage-val" style="color:var(--t3);">18,810,000원</div>
+              </div>
+              <div class="pstage-status">
+                <span class="status-badge upcoming">📅 예정</span>
+                <button class="btn btn-ghost btn-sm btn-invoice" style="opacity:.4;pointer-events:none;">세금계산서 ↗</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div><!-- /panels -->
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<script>
+  const TABS = ['quote', 'contract', 'payment'];
+  const LABELS = { quote: '견적서', contract: '계약서', payment: '정산 현황' };
+  const NAV_CLASSES = { quote: 'q', contract: 'k', payment: 'p' };
+
+  function switchTab(name, navEl) {
+    // panels
+    TABS.forEach(t => {
+      document.getElementById('panel-' + t).classList.toggle('active', t === name);
+      document.getElementById('ttab-' + t).classList.toggle('active', t === name);
+      // remove class first
+      ['q','k','p'].forEach(c => document.getElementById('ttab-' + t).classList.remove(c));
+      if (t === name) document.getElementById('ttab-' + t).classList.add(NAV_CLASSES[t]);
+    });
+
+    // sidebar nav
+    document.querySelectorAll('.nav-item').forEach(el => {
+      el.classList.toggle('active', el.dataset.tab === name);
+    });
+
+    // topbar actions
+    TABS.forEach(t => {
+      document.getElementById('topbar-actions-' + t).style.display = t === name ? 'flex' : 'none';
+    });
+
+    // breadcrumb
+    document.getElementById('breadcrumb-cur').textContent = LABELS[name];
+
+    // hide contract badge when viewed
+    if (name === 'contract') {
+      const b = document.getElementById('contract-badge');
+      if (b) b.style.display = 'none';
+    }
+  }
+
+  // Animate progress bar on load / tab switch
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('ps-bar-fill').style.width = '30%';
+    }, 400);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Playwright screenshots
+.playwright-mcp/
+*.png
+*.jpg
+!assets/*.png
+!assets/*.jpg
+!assets/*.ico
+
+# Claude Code
+.claude/
+
+# OS
+.DS_Store
