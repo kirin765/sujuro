@@ -879,107 +879,84 @@
 
     <!-- RIGHT: pipeline visual -->
     <div class="hero-right">
-      <div style="position:relative">
-        <div class="hero-float">
-          <span class="hf-icon">⚡</span>
-          <div class="hf-text">
-            <div class="hf-title">계약서 자동 생성 완료</div>
-            <div class="hf-sub">견적 승인 후 12초</div>
+      <div class="pipe-visual">
+        <div class="pv-header">
+          <div class="pv-dot" style="background:#FF5F57"></div>
+          <div class="pv-dot" style="background:#FEBC2E"></div>
+          <div class="pv-dot" style="background:#28C840"></div>
+          <div class="pv-title">sujuro.kr / EZ커머스-앱리뉴얼</div>
+        </div>
+
+        <!-- 견적 stage -->
+        <div class="pv-stage">
+          <div class="pv-stage-head">
+            <div class="pv-stage-label q-color"><span>📋</span> 견적서</div>
+            <span class="pv-stage-num q-bg q-color">STEP 1</span>
+          </div>
+          <div class="pv-scope-items">
+            <div class="pv-scope-row">
+              <span class="pv-scope-name">로그인 / 인증</span>
+              <span class="pv-scope-tag k-bg k-color">필수</span>
+              <span class="pv-scope-amt">150만</span>
+            </div>
+            <div class="pv-scope-row">
+              <span class="pv-scope-name">상품 목록 · 검색</span>
+              <span class="pv-scope-tag k-bg k-color">필수</span>
+              <span class="pv-scope-amt">250만</span>
+            </div>
+          </div>
+          <div class="pv-total q-bg">
+            <span class="pv-total-lbl">Standard 합계</span>
+            <span class="pv-total-val q-color">₩ 1,800만</span>
           </div>
         </div>
 
-        <div class="pipe-visual">
-          <div class="pv-header">
-            <div class="pv-dot" style="background:#FF5F57"></div>
-            <div class="pv-dot" style="background:#FEBC2E"></div>
-            <div class="pv-dot" style="background:#28C840"></div>
-            <div class="pv-title">devscope.io / EZ커머스-앱리뉴얼</div>
-          </div>
+        <!-- connector -->
+        <div class="pv-connector">
+          <span class="pv-conn-arrow">▼</span>
+          <span class="pv-conn-label" style="background:var(--bg3);color:var(--t3);font-size:.62rem;font-weight:700;letter-spacing:.08em">견적 승인 시 자동 생성</span>
+          <span class="pv-conn-arrow">▼</span>
+        </div>
 
-          <!-- 견적 stage -->
-          <div class="pv-stage">
-            <div class="pv-stage-head">
-              <div class="pv-stage-label q-color">
-                <span>📋</span> 견적서
-              </div>
-              <span class="pv-stage-num q-bg q-color">STEP 1</span>
-            </div>
-            <div class="pv-scope-items">
-              <div class="pv-scope-row">
-                <span class="pv-scope-name">로그인 / 인증</span>
-                <span class="pv-scope-tag k-bg k-color">필수</span>
-                <span class="pv-scope-amt">150만</span>
-              </div>
-              <div class="pv-scope-row">
-                <span class="pv-scope-name">상품 목록 · 검색</span>
-                <span class="pv-scope-tag k-bg k-color">필수</span>
-                <span class="pv-scope-amt">250만</span>
-              </div>
-              <div class="pv-scope-row">
-                <span class="pv-scope-name">관리자 대시보드</span>
-                <span class="pv-scope-tag" style="background:var(--c-q2);color:var(--c-q)">옵션</span>
-                <span class="pv-scope-amt" style="color:var(--t3)">200만</span>
-              </div>
-            </div>
-            <div class="pv-total q-bg">
-              <span class="pv-total-lbl">Standard 합계</span>
-              <span class="pv-total-val q-color">₩ 1,800만</span>
-            </div>
+        <!-- 계약 stage -->
+        <div class="pv-stage">
+          <div class="pv-stage-head">
+            <div class="pv-stage-label k-color"><span>✍️</span> 계약서</div>
+            <span class="pv-stage-num k-bg k-color">STEP 2</span>
           </div>
-
-          <!-- connector -->
-          <div class="pv-connector">
-            <span class="pv-conn-arrow">▼</span>
-            <span class="pv-conn-label" style="background:var(--bg3);color:var(--t3);font-size:.62rem;font-weight:700;letter-spacing:.08em">견적 승인 시 자동 생성</span>
-            <span class="pv-conn-arrow">▼</span>
+          <div class="pv-contract-items">
+            <div class="pv-c-row"><span class="pv-c-ico">✓</span> 작업 범위 (견적서 Scope 자동 반영)</div>
+            <div class="pv-c-row"><span class="pv-c-ico">✓</span> 지급: 계약금 30% / 중도금 40% / 잔금 30%</div>
           </div>
-
-          <!-- 계약 stage -->
-          <div class="pv-stage">
-            <div class="pv-stage-head">
-              <div class="pv-stage-label k-color"><span>✍️</span> 계약서</div>
-              <span class="pv-stage-num k-bg k-color">STEP 2</span>
-            </div>
-            <div class="pv-contract-items">
-              <div class="pv-c-row"><span class="pv-c-ico">✓</span> 작업 범위 (견적서 Scope 자동 반영)</div>
-              <div class="pv-c-row"><span class="pv-c-ico">✓</span> 수정 횟수 2회 · 저작권 이전 조항</div>
-              <div class="pv-c-row"><span class="pv-c-ico">✓</span> 지급: 계약금 40% / 중도금 40% / 잔금 20%</div>
-            </div>
-            <div class="pv-sign k-bg">
-              <span class="pv-sign-lbl">양측 서명 상태</span>
-              <span class="pv-sign-badge">서명 완료 ✓</span>
-            </div>
+          <div class="pv-sign k-bg">
+            <span class="pv-sign-lbl">양측 서명 상태</span>
+            <span class="pv-sign-badge">서명 완료 ✓</span>
           </div>
+        </div>
 
-          <!-- connector 2 -->
-          <div class="pv-connector">
-            <span class="pv-conn-arrow">▼</span>
-            <span class="pv-conn-label" style="background:var(--bg3);color:var(--t3);font-size:.62rem;font-weight:700;letter-spacing:.08em">계약 체결 시 자동 생성</span>
-            <span class="pv-conn-arrow">▼</span>
+        <!-- connector 2 -->
+        <div class="pv-connector">
+          <span class="pv-conn-arrow">▼</span>
+          <span class="pv-conn-label" style="background:var(--bg3);color:var(--t3);font-size:.62rem;font-weight:700;letter-spacing:.08em">계약 체결 시 자동 생성</span>
+          <span class="pv-conn-arrow">▼</span>
+        </div>
+
+        <!-- 정산 stage -->
+        <div class="pv-stage" style="border-bottom:none">
+          <div class="pv-stage-head">
+            <div class="pv-stage-label p-color"><span>💰</span> 정산</div>
+            <span class="pv-stage-num p-bg p-color">STEP 3</span>
           </div>
-
-          <!-- 정산 stage -->
-          <div class="pv-stage" style="border-bottom:none">
-            <div class="pv-stage-head">
-              <div class="pv-stage-label p-color"><span>💰</span> 정산</div>
-              <span class="pv-stage-num p-bg p-color">STEP 3</span>
+          <div class="pv-pay-items">
+            <div class="pv-pay-row">
+              <div class="pv-pay-left"><div class="pv-pay-name">계약금 (30%)</div><div class="pv-pay-date">2025.06.15</div></div>
+              <span class="pv-pay-amt p-color">540만</span>
+              <span class="pv-pay-status p-bg p-color">입금 완료</span>
             </div>
-            <div class="pv-pay-items">
-              <div class="pv-pay-row">
-                <div class="pv-pay-left"><div class="pv-pay-name">계약금 (40%)</div><div class="pv-pay-date">2025.06.15</div></div>
-                <span class="pv-pay-amt p-color">720만</span>
-                <span class="pv-pay-status p-bg p-color">입금 완료</span>
-              </div>
-              <div class="pv-pay-row" style="border-color:var(--c-q3)">
-                <div class="pv-pay-left"><div class="pv-pay-name">중도금 (40%)</div><div class="pv-pay-date">2025.07.10</div></div>
-                <span class="pv-pay-amt q-color">720만</span>
-                <span class="pv-pay-status q-bg q-color">D-3</span>
-              </div>
-              <div class="pv-pay-row">
-                <div class="pv-pay-left"><div class="pv-pay-name">잔금 (20%)</div><div class="pv-pay-date">2025.08.15</div></div>
-                <span class="pv-pay-amt" style="color:var(--t3)">360만</span>
-                <span class="pv-pay-status" style="background:var(--bg3);color:var(--t3)">예정</span>
-              </div>
+            <div class="pv-pay-row" style="border-color:var(--c-q3)">
+              <div class="pv-pay-left"><div class="pv-pay-name">중도금 (40%)</div><div class="pv-pay-date">2025.07.10</div></div>
+              <span class="pv-pay-amt q-color">720만</span>
+              <span class="pv-pay-status q-bg q-color">D-3</span>
             </div>
           </div>
         </div>
