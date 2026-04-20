@@ -66,6 +66,15 @@
   <!-- Vercel Analytics -->
   <script defer src="/_vercel/insights/script.js"></script>
 
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "weh1oz6hnc");
+  </script>
+
   <!-- Google tag (gtag.js) — GA4 + Google Ads 공용 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-R489KJ169V"></script>
   <script>
@@ -1475,6 +1484,18 @@ async function signup(emailId, formId, okId) {
       const pf = document.getElementById('progFill');
       if(pf) pf.style.width = pct + '%';
       document.getElementById('progLabel').textContent = `얼리 액세스 ${count}/500명 신청 완료`;
+      // GA4 리드 전환 이벤트
+      if(typeof gtag === 'function'){
+        gtag('event', 'generate_lead', {
+          event_category: 'waitlist',
+          event_label: formId,
+          value: 1
+        });
+      }
+      // Clarity 전환 태그
+      if(typeof clarity === 'function'){
+        clarity('set', 'waitlist_signup', formId);
+      }
     } else {
       btn.disabled = false; btn.textContent = origText;
       emailEl.style.outline = '2px solid #e55';
